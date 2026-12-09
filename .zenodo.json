@@ -1,0 +1,123 @@
+{
+  "title": "Joint estimates for conflict-free matchings and asymptotic acyclic colorings",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "We construct a distribution on conflict-free matchings with joint upper bounds for prescribed assignments and uncovered resources. Independent inspection gives a positive density of safe original choices under a summable conflict-link bound, uniformly in the short-cycle cutoff. For simple graphs the acyclic list chromatic index is asymptotic to the maximum degree, with no restriction on the graph order or the union of the lists. A proper total coloring with the same asymptotic palette has at least four colors in total and at least three edge colors on every cycle. For r-uniform hypergraphs with bounded pair codegrees, (r - 1 + o(1)) times the maximum degree suffices to exclude bichromatic Berge cycles of length at least four. Partial list colorings at the exact threshold leave o(D) blanks per vertex. Further applications give mixed probability estimates for dense high-girth partial designs and transversal packings.",
+  "subjects": [
+    {
+      "subject": "Conflict-free hypergraph matching"
+    },
+    {
+      "subject": "Acyclic list edge coloring"
+    },
+    {
+      "subject": "Acyclic total coloring"
+    },
+    {
+      "subject": "Berge cycle"
+    },
+    {
+      "subject": "Partial Steiner system"
+    },
+    {
+      "subject": "Correspondence coloring"
+    },
+    {
+      "subject": "05D40"
+    },
+    {
+      "subject": "05C15"
+    },
+    {
+      "subject": "05B05"
+    },
+    {
+      "subject": "05C65"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25000372",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "isderivedfrom"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.25001269",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "isderivedfrom"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    }
+  ]
+}
