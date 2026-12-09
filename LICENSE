@@ -13,7 +13,7 @@ https://creativecommons.org/licenses/by/4.0/legalcode.en
 
 Verification software
 
-The following MIT License applies to verify_unified_conflict_free_acyclic.py.
+The following MIT License applies to verify_unified_conflict_free_acyclic.py and all Lean 4 source files and verification scripts under lean/.
 SPDX-License-Identifier: MIT
 
 Copyright (c) 2026 Qian Peng and Peiwei Wu

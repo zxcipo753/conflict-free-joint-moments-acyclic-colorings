@@ -42,7 +42,7 @@
 ORCID 0009-0009-2486-2485.}\qquad
 \href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}%
 \thanks{ORCID 0009-0008-3096-1669.}}
-\date{December 9, 2026}
+\date{December 10, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -50,14 +50,17 @@ We construct a local distribution on conflict-free matchings which bounds the jo
 of prescribing assignments and uncovered resources, including resources that one assignment can
 cover together. An independent inspection gives a lower tail for the number of individually safe
 choices at a job, with a density uniform in the conflict rank under a summable link bound.
-Applied to arbitrary edge lists, these estimates give an acyclic list chromatic index of
-$(1+o(1))\Delta$ for simple graphs, uniformly in their order and the size of the color alphabet.
-We also obtain a proper total coloring with $(1+o(1))\Delta$ colors in which every cycle uses at
-least four colors in total and at least three on its edges. For fixed $r$ and bounded pair
-codegree, $(r-1+o(1))\Delta$ edge colors suffice to exclude bichromatic Berge cycles of length
-at least four. At the exact list threshold $(r-1)\Delta$ we obtain partial colorings with
-$o(\Delta)$ omissions per vertex. The matching law also gives mixed inclusion and vacancy
-estimates for dense high-girth partial designs.
+Applied to arbitrary edge lists, these estimates resolve the asymptotic acyclic edge coloring
+conjecture in both the ordinary and list settings, giving
+$a'(G)\le\ch'_a(G)\le\lfloor(1+o(1))\Delta\rfloor$ for simple graphs uniformly in their order
+and the size of the color alphabet. We also obtain a proper total coloring with
+$(1+o(1))\Delta$ colors in which every cycle uses at least four colors in total and at least
+three on its edges. For fixed $r$ and bounded pair codegree, $(r-1+o(1))\Delta$ edge colors
+suffice to exclude bichromatic Berge cycles of length at least four. At the exact list threshold
+$(r-1)\Delta$ we obtain partial colorings with $o(\Delta)$ omissions per vertex, including
+partial Latin arrays without alternating two-symbol cycles. The matching law also gives mixed
+inclusion and vacancy estimates for dense high-girth partial designs, and we establish explicit
+obstructions for pairwise correspondence covers.
 \smallskip
 
 \noindent\emph{2020 Mathematics Subject Classification.} Primary 05D40, 05C15.
@@ -217,13 +220,15 @@ $a'(G)$ for the minimum palette size and $\ch'_a(G)$ for the least integer list 
 for every edge-list assignment. Throughout, $D$ is an integral upper bound on the maximum
 degree, $E>0$ denotes a color surplus, and logarithms are natural.
 
-\begin{theorem}[Acyclic edge coloring from arbitrary lists]\label{thm:list}
+\begin{theorem}[Asymptotic acyclic edge coloring: list and ordinary palettes]\label{thm:list}
 For each $E>0$ and all sufficiently large $D$, every finite simple graph $G$ with $\Delta(G)\le D$ satisfies
 \[
-                   \ch'_a(G)\le\lfloor(1+E)D\rfloor .
+             a'(G)\le\ch'_a(G)\le\lfloor(1+E)D\rfloor .
 \]
-The threshold is uniform in $|V(G)|$ and $|\bigcup_{e\in E(G)}L(e)|$. In particular
-$a'(G)\le(1+E)D$ and $\ch'_a(G)=(1+o(1))\Delta(G)$ as $\Delta(G)\to\infty$.
+The threshold is uniform in $|V(G)|$ and $|\bigcup_{e\in E(G)}L(e)|$. In particular, taking
+identical lists of size $\lfloor(1+E)D\rfloor$ yields the asymptotic acyclic edge coloring
+conjecture $a'(G)\le\lfloor(1+E)D\rfloor$, and hence $a'(G)=(1+o(1))\Delta(G)$ and
+$\ch'_a(G)=(1+o(1))\Delta(G)$ as $\Delta(G)\to\infty$.
 \end{theorem}
 The lower bound follows by taking identical lists at a maximum-degree vertex.
 \begin{corollary}[Cutoffs and girth]\label{cor:cutoff}
@@ -326,14 +331,17 @@ For proper list edge coloring the leading coefficient one is due to Kahn~\cite{k
 additive ordinary acyclic edge coloring conjecture of Fiam\v{c}\'{i}k and of Alon, Sudakov and
 Zaks asks for $\Delta+2$~\cite{fiam,asz}. Alon, McDiarmid and Reed~\cite{amr} proved a linear
 bound. Esperet and Parreau~\cite{ep} obtained $4(\Delta-1)$ for $\Delta\ge2$. Subsequent
-probabilistic arguments appear in~\cite{bern,gkpt,flp,kls}. Uyar~\cite{uyar} gives
-counterexamples to particular steps in three of these analyses and a codegree-dependent list
-bound. Cai, Perarnau, Reed and Watts~\cite[Theorem~1]{cprw} obtained coefficient one when the
-girth exceeds a constant depending on the surplus and noted the list adaptation. Delcourt, Li
-and Postle announced the unrestricted ordinary asymptotic result in 2023~\cite{dllp}. Our
-separate ordinary-palette paper~\cite{pw}, with accompanying Lean verification, uses two further
-palettes. A fresh global palette cannot in general be drawn from the original lists. For total
-coloring, Li, Song and Miao~\cite{lsm} give bounds under girth restrictions.
+probabilistic arguments appear in~\cite{bern,gkpt,flp,kls}, with version~1 of~\cite{kls}
+proposing $3.142(\Delta-1)+1$. Uyar~\cite{uyar} gives counterexamples to particular steps in
+three of these analyses and a codegree-dependent list bound. Cai, Perarnau, Reed and
+Watts~\cite[Theorem~1]{cprw} obtained coefficient one when the girth exceeds a constant
+depending on the surplus and noted the list adaptation. Delcourt, Li and Postle announced the
+unrestricted ordinary asymptotic result in 2023~\cite{dllp}. Our earlier ordinary-palette
+preprint~\cite{pw} gave a self-contained proof of $a'(G)\le(1+E)D$ using two auxiliary fresh
+palettes; a fresh global palette cannot in general be drawn from arbitrary edge lists, and
+Theorem~\ref{thm:list} here strictly subsumes the ordinary-palette result inside the same
+unified framework. For total coloring, Li, Song and Miao~\cite{lsm} give bounds under girth
+restrictions.
 
 For Steiner triple systems, Bohman and Warnke~\cite{bw} and Glock, K\"uhn, Lo and
 Osthus~\cite{gklo} proved approximate high-girth existence. Kwan, Sah, Sawhney and
@@ -344,14 +352,19 @@ packing of guaranteed density. Correspondence coloring and its distinction from 
 are treated in~\cite{dvorak,bk}. Bonamy, Delcourt, Lang and Postle~\cite{bonamy} prove local
 list-size results for proper edge coloring.
 
-This monograph synthesizes and supersedes our preliminary preprints
+This unified monograph synthesizes and supersedes our three preliminary preprints:
+\emph{The asymptotic acyclic edge coloring conjecture}~\cite{pw}
+(doi:\,\href{https://doi.org/10.5281/zenodo.24993822}{10.5281/\allowbreak zenodo.24993822};
+version~2.0.0 doi:\,\href{https://doi.org/10.5281/zenodo.25002252}{10.5281/\allowbreak zenodo.25002252}),
 \emph{Joint estimates for conflict-free matchings}~\cite{prejoint}
-(doi:\href{https://doi.org/10.5281/zenodo.25000372}{10.5281/zenodo.25000372}) and
+(doi:\,\href{https://doi.org/10.5281/zenodo.25000372}{10.5281/\allowbreak zenodo.25000372}), and
 \emph{The asymptotic list acyclic edge coloring conjecture}~\cite{prelist}
-(doi:\href{https://doi.org/10.5281/zenodo.25001269}{10.5281/zenodo.25001269}).
-The first supplies the shared-resource matching law, and the second the independent inspection
-and the two-blank completion argument. Theorem~\ref{thm:meta}(c) extracts the incidence
-hypotheses needed for that inspection beyond graph lists.
+(doi:\,\href{https://doi.org/10.5281/zenodo.25001269}{10.5281/\allowbreak zenodo.25001269}).
+The first resolved the ordinary-palette asymptotic conjecture via auxiliary palettes, the second
+supplied the shared-resource matching law, and the third developed the independent inspection
+and two-blank completion argument. Theorem~\ref{thm:meta}(c) extracts the incidence hypotheses
+needed for that inspection beyond graph lists, unifying all three lines alongside total
+coloring, Berge-acyclic hypergraphs, high-girth partial designs, and correspondence barriers.
 
 \Needspace{12\baselineskip}
 \part{Conflict-free matching machinery}
@@ -2094,11 +2107,30 @@ tripartite design examples, respectively, 1,597 and 1,486 mixed events are teste
 probability estimates and asymptotic coloring theorems are proved analytically in
 Sections~\ref{sec:sample}--\ref{sec:design}.
 
+\subsection*{Formal verification in Lean 4}
+Every numbered result in this monograph---Theorems~\ref{thm:meta}--\ref{thm:partial} (including
+both the arbitrary-list and ordinary-palette forms of Theorem~\ref{thm:list}, total coloring,
+Berge-acyclic hypergraph lower and upper bounds, high-girth complete and partite partial design
+laws, exact-threshold partial list coloring, and partial Latin arrays),
+Corollaries~\ref{cor:cutoff} and~\ref{cor:ext}, and Propositions~\ref{prop:cover}--\ref{prop:tree}---is
+formally verified end-to-end in Lean~4 (\texttt{v4.35.0} with Mathlib) in the accompanying
+\texttt{lean/} bundle ($60$ source files, $54{,}058$ lines, $4{,}144$ \texttt{CFJM.*}
+declarations). All statements in \texttt{CFJM/SpecGate.lean} are written directly on Mathlib
+\texttt{SimpleGraph}, \texttt{Finset}, \texttt{Fintype}, and a three-field finite distribution
+record, and are definitionally locked by \texttt{rfl} in \texttt{CFJM/FinalTheorem.lean}. The
+formalization builds with zero warnings under \texttt{lake --wfail build}, contains zero
+\texttt{sorry}, custom \texttt{axiom}, or \texttt{native\_decide} occurrences, and depends
+strictly on Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. Its exported proof bundle ($7{,}582{,}969$ lines, $401{,}556{,}229$ bytes)
+is independently re-verified by \texttt{leanchecker} (standard, \texttt{--fresh}, and
+\texttt{leanchecker-paranoid}) and by the independent Rust external kernel \texttt{nanoda\_bin}
+across $36{,}868$ declarations with zero typechecking errors.
+
 \subsection*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the matching and coloring
-problems, directed the proof strategy, and take responsibility for the paper. AI assistants
-Codex and Antigravity contributed to proof exploration, verification scripting, and manuscript
-drafting.
+problems, directed the proof strategy, and take responsibility for the content of the paper. AI
+assistants (Codex and Antigravity) contributed to proof exploration, verification scripting,
+Lean~4 formalization, and manuscript drafting.
 
 {\small
 \begin{thebibliography}{99}
@@ -2194,8 +2226,9 @@ An improvement on the bound for the acyclic chromatic index.
 \href{https://doi.org/10.1145/1667053.1667060}{A constructive proof of the general Lov\'asz local lemma}.
 \emph{J. ACM} \textbf{57} (2010), no.~2, article 11, 1--15.
 \bibitem{pw} Q. Peng and P. Wu.
-\emph{The asymptotic acyclic edge coloring conjecture}. Zenodo (2026), version 1.1.0,
-\href{https://doi.org/10.5281/zenodo.24997942}{doi:10.5281/zenodo.24997942}.
+\href{https://doi.org/10.5281/zenodo.24993822}{The asymptotic acyclic edge coloring conjecture}.
+Zenodo (2026), concept doi:\href{https://doi.org/10.5281/zenodo.24993822}{10.5281/zenodo.24993822};
+version 2.0.0 doi:\href{https://doi.org/10.5281/zenodo.25002252}{10.5281/zenodo.25002252}.
 \bibitem{prejoint} Q. Peng and P. Wu.
 \href{https://doi.org/10.5281/zenodo.25000372}{Joint estimates for conflict-free matchings}.
 Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25000372}{doi:10.5281/zenodo.25000372}.

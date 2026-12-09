@@ -3,8 +3,8 @@
   "resource_type": {
     "id": "publication-preprint"
   },
-  "publication_date": "2026-12-09",
-  "version": "1.0.0",
+  "publication_date": "2026-12-10",
+  "version": "2.0.0",
   "publisher": "Zenodo",
   "creators": [
     {
@@ -55,10 +55,13 @@
       }
     }
   ],
-  "description": "We construct a distribution on conflict-free matchings with joint upper bounds for prescribed assignments and uncovered resources. Independent inspection gives a positive density of safe original choices under a summable conflict-link bound, uniformly in the short-cycle cutoff. For simple graphs the acyclic list chromatic index is asymptotic to the maximum degree, with no restriction on the graph order or the union of the lists. A proper total coloring with the same asymptotic palette has at least four colors in total and at least three edge colors on every cycle. For r-uniform hypergraphs with bounded pair codegrees, (r - 1 + o(1)) times the maximum degree suffices to exclude bichromatic Berge cycles of length at least four. Partial list colorings at the exact threshold leave o(D) blanks per vertex. Further applications give mixed probability estimates for dense high-girth partial designs and transversal packings.",
+  "description": "We construct a local distribution on conflict-free matchings with joint upper bounds for prescribed assignments and uncovered resources, including resources that one assignment can cover together. Independent inspection gives a positive density of safe original choices under a summable conflict-link bound, uniformly in the short-cycle cutoff. For simple graphs these estimates resolve the asymptotic acyclic edge coloring conjecture in both the ordinary-palette and arbitrary-list settings, giving a'(G) <= ch'_a(G) <= floor((1 + o(1)) Delta) uniformly in graph order and the union of the lists. A proper total coloring with (1 + o(1)) Delta colors ensures that every cycle uses at least four colors in total and at least three edge colors. For r-uniform hypergraphs with bounded pair codegrees, (r - 1 + o(1)) times the maximum degree suffices to exclude bichromatic Berge cycles of length at least four, and partial list colorings at the exact threshold (r - 1) D leave o(D) blanks per vertex, including partial Latin arrays without alternating two-symbol cycles. Further applications yield mixed block-inclusion and resource-vacancy probability estimates for dense high-girth partial designs and transversal packings, together with explicit countermodels for pairwise correspondence covers. This unified monograph synthesizes and supersedes the three preliminary preprints on ordinary acyclic edge coloring, joint estimates for conflict-free matchings, and asymptotic list acyclic edge coloring.",
   "subjects": [
     {
       "subject": "Conflict-free hypergraph matching"
+    },
+    {
+      "subject": "Acyclic edge coloring"
     },
     {
       "subject": "Acyclic list edge coloring"
@@ -99,6 +102,26 @@
     }
   ],
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24993822",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "isderivedfrom"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.25002252",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "isderivedfrom"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
     {
       "identifier": "10.5281/zenodo.25000372",
       "scheme": "doi",

@@ -1,0 +1,18 @@
+{
+  "lean_files": 60,
+  "total_lines": 54058,
+  "forbid_hits": 0,
+  "label_hits": 0,
+  "build_seconds": 219.18,
+  "cfjm_decl_count": 4144,
+  "axiom_seconds": 5.43,
+  "export_bytes": 401556229,
+  "export_lines": 7582969,
+  "export_sha256": "e4d554fd8495e5190b25b1a47c2359cfc08600e87f5af7d235a80d7283f11476",
+  "export_seconds": 16.4,
+  "leanchecker_from_export_seconds": 42.96,
+  "leanchecker_paranoid_seconds": 52.06,
+  "leanchecker_fresh_seconds": 205.57,
+  "nanoda_decls": 36868,
+  "nanoda_seconds": 11.71
+}
