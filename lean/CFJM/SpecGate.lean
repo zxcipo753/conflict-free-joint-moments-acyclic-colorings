@@ -10,34 +10,14 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import CFJM.ProbTools.Basic
 
 /-!
-# Spec-Gate for *Joint estimates for conflict-free matchings and asymptotic acyclic colorings*
+# Core mathematical interfaces
 
-Pure, human-auditable formal statements of EVERY main theorem, corollary, and barrier proposition
-in the manuscript `conflict_free_joint_moments_acyclic_colorings.tex`, directly on Mathlib
-`SimpleGraph`, `Finset`, `Fintype`, and the 3-field finite probability space `FinDist`:
-
-- **Theorem 1 (`thm:meta`)**: `Theorem1MetaStmt` — General conflict-free matching law:
-  (a) mixed joint inclusion/vacancy estimates `(1.1)` and trajectories `(1.2)` with bounded-radius
-  local randomness; (b) prefix legality in original lists; (c) rank-independent safe original
-  choices `(1.3)`.
-- **Theorem 2 (`thm:list`) & Corollary 1.1 (`cor:cutoff`)**: `Theorem2ListAcyclicStmt`,
-  `Theorem2OrdinaryAcyclicEdgeStmt` (ordinary-palette Asymptotic Acyclic Edge Coloring Conjecture
-  `a'(G) ≤ ⌊(1 + E) * D⌋`), and `Corollary1CutoffGirthStmt` — Asymptotic acyclic edge coloring
-  from arbitrary edge lists over an arbitrary color alphabet `Col : Type v`
-  (`ch'_a(G) ≤ ⌊(1 + E) * D⌋`).
-- **Theorem 3 (`thm:total`)**: `Theorem3TotalAcyclicStmt` — Asymptotic acyclic total coloring
-  with `≤ (1 + E) * D` colors, every cycle using `≥ 4` total colors and `≥ 3` edge colors.
-- **Theorem 4 (`thm:berge`)**: `Theorem4aBergeLowerStmt` & `Theorem4bBergeUpperStmt` —
-  Berge-acyclic edge coloring lower bound for `D`-regular linear `r`-graphs and asymptotic upper
-  bound `(r - 1 + E) * D` for bounded pair-codegree `r`-graphs.
-- **Theorem 5 (`thm:partial`) & Corollary 8.1 (`cor:ext`)**: `Theorem5aDesignStmt` (complete &
-  partite high-girth partial designs with density and mixed moments `(1.5)`), `Corollary8LogConfStmt`
-  (rooted logarithmic configurations), `Theorem5bPartialListStmt` (exact list threshold `(r - 1) D`
-  partial Berge-acyclic edge coloring), and `Theorem5bPartialLatinArrayStmt` (partial Latin array /
-  square with `(1 - ε) D` entries per row and column and no alternating two-symbol cycle).
-- **Section 10 (`sec:dp`)**: `Section10PropCoverStmt` (`prop:cover`), `Section10PropStarStmt`
-  (`prop:star`), and `Section10PropTreeStmt` (`prop:tree`) — all three pairwise correspondence (DP)
-  barrier propositions.
+Theorem 1 describes the matching law, prefix legality and safe choices. Theorems 2--5
+give the coloring and design applications. The statements in this file are written on
+finite types, Mathlib simple graphs and finite probability spaces. The older single-family
+extension test, binomial survival event and finite-graph formulation are retained for callers.
+The constructive girth clause, compatibility-filtered single- and many-family tails,
+actual pruning and connected Cayley formulation are exported by CFJM.FinalTheorem.
 -/
 
 namespace CFJM.SpecGate
@@ -345,10 +325,8 @@ def Theorem2OrdinaryAcyclicEdgeStmt : Prop :=
         ∃ Q : ℕ, (Q : ℝ) ≤ (1 + E) * (D : ℝ) ∧
           ∃ c : G.edgeSet → Fin Q, IsAcyclicEdgeColoringCol G c
 
-/-- **Corollary 1.1 (`cor:cutoff`)**: Same list size `⌊(1 + E) D⌋` suffices for any fixed
-length cutoff or logarithmic cutoff `L = 16 * ⌈(log D)^2 / 16⌉`, and for every `E > 0` there
-exists `g_E ≥ 4` such that for graphs of girth `≥ g_E` the empty short-cycle family suffices
-for full acyclic list edge coloring. -/
+/-- Corollary 1.1, existence clauses for fixed and logarithmic cutoffs and for graphs of
+sufficient girth. The host identity at the construction cutoff is exported separately. -/
 def Corollary1CutoffGirthStmt : Prop :=
   (∀ (E : ℝ) (M_cut : ℕ), 0 < E →
     ∃ D₀ : ℕ, ∀ D : ℕ, D₀ ≤ D →
@@ -542,7 +520,7 @@ def Theorem4bBergeUpperFinStmt : Prop :=
         ∃ Q : ℕ, (Q : ℝ) ≤ (((r : ℝ) - 1) + E_surp) * (D : ℝ) ∧
           ∃ c : Fin m → Fin Q, IsBergeAcyclicEdgeColoring H c
 
-/-! ## Section 5: Theorem 5 (`thm:partial`) & Corollary 8.1 (`cor:ext`) -/
+/-! ## Section 5: Theorem 5 (`thm:partial`) & Corollary 9.1 (`cor:ext`) -/
 
 /-- `r`-subsets of `Fin n` (resources in the complete design model). -/
 abbrev CompleteRes (n r : ℕ) := {A : Finset (Fin n) // A.card = r}
@@ -589,7 +567,7 @@ def partiteVac {q n r : ℕ} (S : Finset (PartiteBlock q n)) : Finset (PartiteRe
   Finset.univ.filter (fun A => ∀ f ∈ S, ¬ A.1 ⊆ partiteBlockPts f)
 
 /-- **Theorem 5(a) (`thm:partial`(a))**: High-girth partial design laws with guaranteed packing
-density `(1 - γ) N / s`, girth `> g`, and mixed inclusion/vacancy estimate `(1.5)`, for BOTH
+density `(1 - γ) N / s`, girth `> g`, and mixed inclusion/vacancy estimate `(1.4)`, for BOTH
 the complete model and the partite transversal model. -/
 def Theorem5aDesignStmt : Prop :=
   ∀ (q r g : ℕ) (γ η : ℝ), 2 ≤ r → r < q → 2 ≤ g → 0 < γ → 0 < η →
@@ -620,13 +598,14 @@ def Theorem5aDesignStmt : Prop :=
           μ.probOf {S | F ⊆ S ∧ H ⊆ partiteVac S} ≤
             ((1 - ξ / 2) / (D : ℝ)) ^ F.card * η ^ H.card))
 
-/-- A witness `(F_w, H_w)` of prescribed blocks and vacant resources for Corollary 8.1 (`cor:ext`). -/
+/-- A witness `(F_w, H_w)` of prescribed blocks and vacant resources for Corollary 9.1 (`cor:ext`). -/
 structure ConfigWitness (Block Res : Type*) where
   blocks : Finset Block
   holes : Finset Res
   deriving DecidableEq
 
-/-- **Corollary 8.1 (`cor:ext`)**: Rooted logarithmic configurations under the mixed law `(1.5)`. -/
+/-- The single-family specialization of Corollary 9.1 under a budget for all unused
+witnesses after every record. The main compatible-extension version is in PackingFamilies. -/
 def Corollary8LogConfStmt : Prop :=
   ∀ {Block Res : Type*} [Fintype Block] [DecidableEq Block] [Fintype Res] [DecidableEq Res]
     (vac : Finset Block → Finset Res) (μ : FinDist (Finset Block))
@@ -661,7 +640,7 @@ def IsBergeAcyclicPartialEdgeColoring {V : Type u} {E : Type v} {Col : Type w} {
     ∀ (k : ℕ), 4 ≤ k → ∀ (cyc : BergeCycle H k) (c₁ c₂ : Col),
       ∃ i : Fin k, φ (cyc.es i) ≠ some c₁ ∧ φ (cyc.es i) ≠ some c₂
 
-/-- **Theorem 5(b) (`thm:partial`(b))**: At the exact list threshold `Q = (r - 1) D`, arbitrary
+/-- **Theorem 5(b) (`thm:partial`(b))**: From lists of size `Q = (r - 1) D`, arbitrary
 lists admit a proper Berge-acyclic partial edge coloring with at most `ε D` blanks at every
 vertex (excluding all bichromatic Berge cycles when `m₀ = 1`). -/
 def Theorem5bPartialListStmt : Prop :=
@@ -802,11 +781,8 @@ binary conflict factors form a simple incidence 6-cycle). -/
 def starBinarySurvives (D Q : ℕ) (s : Fin D × Fin Q → Bool) (e₀ : Fin D) (c : Fin Q) : Prop :=
   s (e₀, c) = true ∧ (Finset.univ.filter (fun e : Fin D => e ≠ e₀ ∧ s (e, c) = true)).card ≤ 1
 
-/-- **Proposition 7 (`prop:star`)**: In the binary-factor representation of incident conflicts
-on a `D`-star with common lists of size `Q = ⌈α D⌉` (`α > 1`) and independent sampling
-probability `p = d / Q` (`d = ⌊D^ν⌋`, `0 < ν < 1`), short incidence-cycle pruning (`T ≥ 6`)
-leaves a specified spoke empty with probability tending to `1`: specifically,
-`Pr(∃ c, survives (e₀, c)) ≤ Q * p * ((1 - p)^(D - 1) + (D - 1) * p * (1 - p)^(D - 2)) → 0`. -/
+/-- The binomial necessary-event bound used in Proposition 7. StarPruning derives the
+corresponding estimate for survivors of stage1Prune on the actual incidence graph. -/
 def Section10PropStarStmt : Prop :=
   ∀ (α ν : ℝ), 1 < α → 0 < ν → ν < 1 →
     ∀ ε : ℝ, 0 < ε →
@@ -843,13 +819,9 @@ def FullPermCover.IsAllPairsAlternating {V : Type u} {G : SimpleGraph V} {Q : �
   (∀ (i j : Fin es.length), i.1 % 2 ≠ j.1 % 2 →
     ∀ hne : es[i] ≠ es[j], C.perm hne (σ es[i]) ≠ σ es[j])
 
-/-- **Proposition 8 (`prop:tree`)**: For every `D ≥ 3`, `Q ≥ D`, and fixed depth `R_depth ≥ 2`,
-there exists a finite `D`-regular simple graph `G` of girth `> 2 * R_depth + 2`, a root `v₀`,
-an all-pairs permutation cover `C` with fiber size `Q`, and a proper selection `σ` such that:
-for every descending simple path `v₀, v₁, ..., v_m` (`2 ≤ m < R_depth`) from `v₀` in the tree
-ball of radius `R_depth`, ALL `D - 1` forward neighbors `w ≠ v_{m-1}` of `v_m` extend the edge
-list into a valid all-pairs alternating path (satisfying both consecutive and pairwise
-same-parity matching, plus opposite-parity nonmatching). -/
+/-- The graph-only consequence of Proposition 8: a finite regular high-girth graph
+with a proper selection and alternating forward paths. PropTree exports the stronger
+connected Cayley statement with an exact forward-neighbor count. -/
 def Section10PropTreeStmt : Prop :=
   ∀ (D Q R_depth : ℕ), 3 ≤ D → D ≤ Q → 2 ≤ R_depth →
     ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)

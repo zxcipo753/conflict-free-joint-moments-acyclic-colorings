@@ -10,7 +10,7 @@
 \definecolor{umberpath}{RGB}{140,67,32}
 \hypersetup{colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue,
  bookmarksnumbered=true,bookmarksopen=false,
- pdftitle={Joint estimates for conflict-free matchings and asymptotic acyclic colorings},
+ pdftitle={Conflict-free matchings and asymptotically optimal acyclic list edge coloring},
  pdfauthor={Qian Peng and Peiwei Wu},
  pdfsubject={Probabilistic combinatorics and graph coloring},
  pdfkeywords={conflict-free matching, acyclic list edge coloring, acyclic total coloring, Berge cycle, partial design}}
@@ -35,32 +35,30 @@
 \setlength{\emergencystretch}{1.5em}
 \clubpenalty=10000
 \widowpenalty=10000
-\title{Joint estimates for conflict-free matchings\\and asymptotic acyclic colorings}
-\author{\href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}%
-\thanks{Corresponding author.
-\href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
-ORCID 0009-0009-2486-2485.}\qquad
-\href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}%
-\thanks{ORCID 0009-0008-3096-1669.}}
+\title{Conflict-free matchings and asymptotically optimal\\acyclic list edge coloring}
+\author{Qian Peng\thanks{Corresponding author.
+\href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\qquad Peiwei Wu}
 \date{December 10, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct a local distribution on conflict-free matchings which bounds the joint probability
-of prescribing assignments and uncovered resources, including resources that one assignment can
-cover together. An independent inspection gives a lower tail for the number of individually safe
-choices at a job, with a density uniform in the conflict rank under a summable link bound.
-Applied to arbitrary edge lists, these estimates resolve the asymptotic acyclic edge coloring
-conjecture in both the ordinary and list settings, giving
-$a'(G)\le\ch'_a(G)\le\lfloor(1+o(1))\Delta\rfloor$ for simple graphs uniformly in their order
-and the size of the color alphabet. We also obtain a proper total coloring with
-$(1+o(1))\Delta$ colors in which every cycle uses at least four colors in total and at least
-three on its edges. For fixed $r$ and bounded pair codegree, $(r-1+o(1))\Delta$ edge colors
-suffice to exclude bichromatic Berge cycles of length at least four. At the exact list threshold
-$(r-1)\Delta$ we obtain partial colorings with $o(\Delta)$ omissions per vertex, including
-partial Latin arrays without alternating two-symbol cycles. The matching law also gives mixed
-inclusion and vacancy estimates for dense high-girth partial designs, and we establish explicit
-obstructions for pairwise correspondence covers.
+For every $E>0$ and all sufficiently large $\Delta$, a finite simple graph of maximum degree
+$\Delta$ has an acyclic edge coloring from arbitrary lists of $\lfloor(1+E)\Delta\rfloor$
+colors. The degree threshold is uniform in the order of the graph and the size of the color
+alphabet. The proof uses a random conflict-free matching. Its law bounds the joint probability
+that specified assignments are chosen and specified resources remain vacant, even when one
+assignment meets several of those resources. An independent inspection of a job certifies
+individually safe choices in its original list. Under a summable bound on conflict links, their
+density is independent of the maximum conflict rank.
+
+The same estimates give a proper total coloring with $(1+o(1))\Delta$ colors in which every
+cycle uses at least four colors in total and at least three on its edges. For fixed $r$ and
+bounded pair codegree, $(r-1+o(1))\Delta$ colors suffice to exclude bichromatic Berge cycles
+of length at least four. From lists of size $(r-1)\Delta$ one can leave only $o(\Delta)$ edges
+uncolored at each vertex. We also obtain joint inclusion and vacancy bounds for dense
+high-girth partial designs and give obstructions to extending the coloring argument to
+correspondence covers.
 \smallskip
 
 \noindent\emph{2020 Mathematics Subject Classification.} Primary 05D40, 05C15.
@@ -68,44 +66,41 @@ Secondary 05B05, 05C65.
 \end{abstract}
 
 \section{Introduction}
-A partial coloring makes two kinds of commitments. It assigns colors to some edges and leaves
-others to compete for the colors still available. A square with two opposite old edges of the
-same color can become bichromatic if both remaining edges are blank and receive the same new
-color. We construct a matching law which charges for each prescribed choice and each prescribed
-vacancy. When several vacancies share an assignment, we split according to the times of
-precisely those shared assignments, denoted by $Y_H$. We then inspect an independent sample at a
-single job to certify choices in its original list. The density obtained this way is available
-\emph{before} the length of the forbidden short cycles is chosen.
+How many colors does a graph need if every two color classes must induce a forest?
+Properness already requires $\Delta$ colors at a vertex of degree $\Delta$. We prove that,
+for every fixed $E>0$, arbitrary lists of $\lfloor(1+E)\Delta\rfloor$ colors suffice once
+$\Delta$ is large (Theorem~\ref{thm:list}). Cai, Perarnau, Reed and Watts proved the
+ordinary bound at girth depending on $E$ and noted that their proof adapts to edge
+lists~\cite[Theorem~1]{cprw}. Delcourt, Li and Postle announced the ordinary bound without
+a girth assumption in 2023~\cite{dllp}. The additive conjecture $a'(G)\le\Delta+2$
+remains open~\cite{fiam,asz}.
+
+Our ordinary-palette proof used two fresh palettes~\cite{pw}. Our subsequent preprints gave
+the joint matching law and its total-coloring, Berge-coloring and design
+applications~\cite{prejoint}, and proved the arbitrary-list bound by independent inspection
+and a count of cycles with two blank edges~\cite{prelist}. Here Theorem~\ref{thm:meta}(c)
+extends that inspection to bounded-rank matching hosts in which each assignment serves one
+job. A weighted sum of conflict links controls how many choices survive, so the proof can fix
+their density before choosing the short-cycle cutoff.
 
 \subsection{Two obstructions to completion}
-In $K_{D,D}$ an edge lies on $(D-1)^2$ squares. In the subgraph formed by that edge $uv$ and
-$D-1$ internally disjoint three-edge paths between its ends, give the two end edges of path $i$
-a private color $b_i$ and distribute the remaining $Q-D+1\le D-1$ colors surjectively over the
-middle edges. The colored subgraph is proper and acyclic, yet every endpoint-available color
-closes a square at $uv$. In a matching host whose incidence graph is a tree, an assignment can
-meet two prescribed resources. Its time then enters both vacancy tests, invalidating the naive
-product of their marginal bounds.
+Consider an uncolored edge $uv$ together with $D-1$ internally disjoint three-edge paths
+between its ends. Fix $D\ge2$ and $D\le Q\le2D-2$. On path $i$ give the two end edges a
+private color $b_i$. Use each of the remaining $Q-D+1$ colors at least once on the middle
+edges, which is possible since $1\le Q-D+1\le D-1$. The colored subgraph is proper and
+acyclic. Yet every color available at both ends of $uv$ closes a bichromatic square.
+A bound on the blank degree alone would miss this obstruction.
 
-A certificate that excludes paths of raw proposals pays for a calendar of size
-$K\ge\exp(c\,2^g)$ and supplies a density at most $\exp(-c'K)$ for fixed positive constants.
-This decays at least doubly exponentially in $g$, while completion needs the geometric tail
-$\rho^g$, $0<\rho<1$, below the safe density. Testing actual selections separates the two
-scales.
-
-A global three-way partition of $[3Q]$ has a part containing an entire list when every
-$Q$-subset is represented. Failure already occurs on a cycle of exactly $2^D$ edges for
-$Q=\lceil\alpha D\rceil$, $1<\alpha\le5/4$. To see this, assign independent random $Q$-subsets
-of an alphabet of $N=12Q^2$ labels. For a fixed partition, a list misses its smallest part with
-probability at least $(2/3-1/(12Q))^Q\ge(7/8)(2/3)^Q$, so the probability that some partition
-makes every list meet all three parts is at most $3^N\exp[-(7/8)2^D(2/3)^Q]<1$ for large $D$. A
-disjoint $D$-star gives maximum degree exactly $D$.
-
-In the unrestricted-reserve recoloring calculation of Bernshteyn~\cite{bern,lcl}, switch with
-probability $u$ to a uniform reserve of size $q_3$ containing all working colors. Contraction of
-the additive continuation bound $\omega(1-u+uD/q_3)$ requires $\omega-1<\omega u(1-D/q_3)$. But
-incident equalities at two full-degree ends alone charge $2(D-1)\omega^2(2u-u^2)/q_3$, exceeding
-this slack for $D<q_3\le5D/4$ and large $D$. For $q_3\le D$ even the continuation bound fails to
-contract.
+When a square has two opposite blank edges, its other two edges may already carry the same
+color. To count such squares we need the probability of specified assignments and vacancies
+\emph{together}. In the edge-list host each assignment covers just one edge job. In a design,
+one block can cover several prescribed resources, even when their incidence neighborhood is
+a tree. Conditioning on the times of the shared assignments restores the separation needed
+for the joint bound. For graph lists the remaining difficulty is to certify usable colors
+before the cutoff $g$ is chosen. A certificate excluding all raw proposals pays for a
+calendar of size $K\ge\exp(c\,2^g)$ and gives a density bound of at most $\exp(-c'K)$.
+The geometric tail in the completion argument cannot be made small compared with this bound
+by increasing $g$. Inspecting actual selections gives a density uniform in $g$.
 
 \begin{figure}[htbp]
 \centering
@@ -131,12 +126,11 @@ contract.
 \draw[arr] (meta.south -| erase.north)--(erase.north);
 \draw[arr] (meta.south -| pack.north)--(pack.north);
 \foreach \n in {l,c,b}{\draw[arr] (erase.south -| \n.north)--(\n.north);}
-\draw[arr] (pack.south)--(d.north);
-\draw[arr] ([xshift=-1pt]erase.south east)--++(0,-.40)-|([xshift=-.94cm]d.north);
+\draw[arr] (pack.south)--node[right,font=\scriptsize,inner sep=1.5pt]{5(a)}(d.north);
+\draw[arr] ([xshift=-1pt]erase.south east)--++(0,-.40) -| node[pos=.22,above,font=\scriptsize,inner sep=1pt]{5(b)} ([xshift=-.94cm]d.north);
 \end{tikzpicture}
-\caption{The design law follows directly by conditioning on density. Coloring uses the mixed
-estimates to pay for surviving arms and for the erasure or original vacancy of the opposite
-edge.}\label{fig:architecture}
+\caption{Conditioning on packing density gives Theorem~\ref{thm:partial}(a).
+Erasure gives part~(b) and the partial colorings completed in Theorems~\ref{thm:list}--\ref{thm:berge}}\label{fig:architecture}
 \end{figure}
 
 \subsection{The matching law}
@@ -230,7 +224,8 @@ identical lists of size $\lfloor(1+E)D\rfloor$ yields the asymptotic acyclic edg
 conjecture $a'(G)\le\lfloor(1+E)D\rfloor$, and hence $a'(G)=(1+o(1))\Delta(G)$ and
 $\ch'_a(G)=(1+o(1))\Delta(G)$ as $\Delta(G)\to\infty$.
 \end{theorem}
-The lower bound follows by taking identical lists at a maximum-degree vertex.
+Properness gives $a'(G)\ge\Delta(G)$. Identical lists on every edge give
+$a'(G)\le\ch'_a(G)$.
 \begin{corollary}[Cutoffs and girth]\label{cor:cutoff}
 The same list size suffices if bichromatic cycles are forbidden only to a fixed length or to
 $L=16\lceil(\log D)^2/16\rceil$. For every $E$ there is a constant $g_E$ such that for graphs of
@@ -284,18 +279,26 @@ $\xi,\theta>0$ and $|F|+|H|\le D^\theta$,
 \end{equation}
 Here $F$ consists of prescribed blocks and $H$ of prescribed resources.
 
-\emph{(b)} Under the degree and codegree hypotheses of Theorem~\ref{thm:berge}(b), arbitrary
-lists of size $Q=(r-1)D$ admit a proper partial edge coloring with at most $\varepsilon D$
-blanks at each vertex for each fixed $\varepsilon>0$ and all large $D$. It excludes bichromatic
-Berge cycles of length at least four, and all such cycles when the host is linear. In
-particular, lists of $D$ symbols per cell of a $D$-by-$D$ array admit a filling of at least
-$(1-\varepsilon)D$ cells in every row and column with no repeated symbol in a row or column and
-no alternating two-symbol cycle. A common $D$-symbol alphabet gives a partial Latin square.
+\emph{(b)} Fix $r\ge2$, $m_0\ge1$ and $\varepsilon>0$. For all sufficiently large $D$, every
+$r$-uniform hypergraph of maximum degree at most $D$ and pair codegrees at most $m_0$ admits,
+from arbitrary lists of at least $(r-1)D$ colors, a proper partial edge coloring with at most
+$\varepsilon D$ blanks at each vertex. It excludes bichromatic Berge cycles of length at
+least four, and all bichromatic Berge cycles when the host is linear. In particular, from
+lists of $D$ symbols per cell one can fill at least $(1-\varepsilon)D$ cells in every row
+and column of a $D$-by-$D$ array, with no repeated symbol in a row or column and no
+alternating two-symbol cycle. A common $D$-symbol alphabet gives a partial Latin square.
 \end{theorem}
 
 The mixed law in part (a) controls overlapping configurations of logarithmic size under the
 explicit extension bound in Corollary~\ref{cor:ext}. The packing host has $Q=D$ and $s=\binom
-qr$. The partial coloring host has $Q=(r-1)D$ and $s=r+1$.
+qr$. For part~(b) trim each list to $Q=(r-1)D$. A hyperedge has $r-1$ possible
+exits after an entrance is fixed. At this list size the strict slack in the assignment
+probability makes the resulting geometric series converge. This gives a sufficient list
+size for partial coloring. The lower bound in Theorem~\ref{thm:berge}(a) concerns complete
+colorings of regular linear hosts. In the graph case a $D$-star with identical lists
+needs at least $(1-\varepsilon)D$ colors to leave at most $\varepsilon D$ blanks at its
+center. For $r\ge3$ the argument gives no corresponding lower bound of $(r-1-o(1))D$
+for partial colorings.
 
 A correspondence cover gives each edge a fiber and equips every incident pair with a matching
 between its fibers. A proper selection avoids all matched incident pairs. If matchings are
@@ -308,63 +311,44 @@ bichromatic in an equality-list representation. In a full permutation cover a co
 component of the cross-fiber matchings can contain an entire fiber.
 \end{proposition}
 \begin{proposition}\label{prop:star}
-In the binary-factor representation of incident conflicts, short incidence-cycle pruning can
-empty a specified job with probability tending to one, even on a tree with identity
-correspondences.
+Fix $\alpha>1$, $0<\nu<1$ and $T\ge6$. On a $D$-star with identical lists of size
+$Q=\lceil\alpha D\rceil$, sample each assignment independently with probability
+$\lfloor D^\nu\rfloor/Q$. When each incident same-label pair has its own binary conflict
+factor, pruning incidence cycles of length at most $T$ empties a specified spoke with
+probability tending to one as $D\to\infty$.
 \end{proposition}
 \begin{proposition}\label{prop:tree}
-For either all-pairs interpretation, a proper selection on a tree ball of any fixed depth can
-have $D-1$ forward extensions at each internal step after a two-edge seed. The ball can be
-realized inside a finite $D$-regular Cayley graph of arbitrarily large girth, for each $D\ge3$.
+For $D\ge3$, $Q\ge D$ and any fixed radius $R\ge2$, there is a tree ball with $Q$ entries
+per edge and a proper selection for which every path from the root of length $2\le m<R$
+has $D-1$ forward extensions satisfying both all-pairs interpretations. The ball can be
+realized in a finite connected $D$-regular Cayley graph of arbitrarily large girth.
 \end{proposition}
 
-\subsection{Previous work and provenance}
+\subsection{Related work}
 Glock, Joos, Kim, K\"uhn and Lichev~\cite{gjkkl} control trackable test functions of
 almost-perfect conflict-free matchings. Delcourt and Postle~\cite{dp} obtain perfect or
-almost-perfect matchings, including coverage of a distinguished side with degree surplus. Joos,
-Mubayi and Smith~\cite{jms} use a second edge family to complete a prescribed cover. The
-question here is how much probability is lost by prescribing individual members of the matching
-\emph{and} specifying which resources they and all other members must miss. The factor for each
-missed resource enters the erasure estimates in Section~\ref{sec:erase}.
+almost-perfect matchings, including coverage of a distinguished side with degree surplus.
+Joos, Mubayi and Smith~\cite{jms} use a second edge family to complete a prescribed cover.
+Our erasure argument needs to charge for each prescribed vacancy even after several nearby
+assignments have been specified. Section~\ref{sec:erase} uses this factor to count the
+possible opposite blank of a square.
 
-For proper list edge coloring the leading coefficient one is due to Kahn~\cite{kahn}. The
-additive ordinary acyclic edge coloring conjecture of Fiam\v{c}\'{i}k and of Alon, Sudakov and
-Zaks asks for $\Delta+2$~\cite{fiam,asz}. Alon, McDiarmid and Reed~\cite{amr} proved a linear
-bound. Esperet and Parreau~\cite{ep} obtained $4(\Delta-1)$ for $\Delta\ge2$. Subsequent
-probabilistic arguments appear in~\cite{bern,gkpt,flp,kls}, with version~1 of~\cite{kls}
-proposing $3.142(\Delta-1)+1$. Uyar~\cite{uyar} gives counterexamples to particular steps in
-three of these analyses and a codegree-dependent list bound. Cai, Perarnau, Reed and
-Watts~\cite[Theorem~1]{cprw} obtained coefficient one when the girth exceeds a constant
-depending on the surplus and noted the list adaptation. Delcourt, Li and Postle announced the
-unrestricted ordinary asymptotic result in 2023~\cite{dllp}. Our earlier ordinary-palette
-preprint~\cite{pw} gave a self-contained proof of $a'(G)\le(1+E)D$ using two auxiliary fresh
-palettes; a fresh global palette cannot in general be drawn from arbitrary edge lists, and
-Theorem~\ref{thm:list} here strictly subsumes the ordinary-palette result inside the same
-unified framework. For total coloring, Li, Song and Miao~\cite{lsm} give bounds under girth
-restrictions.
+For proper list edge coloring the leading coefficient one is due to Kahn~\cite{kahn}.
+Alon, McDiarmid and Reed~\cite{amr} proved a linear bound for acyclic edge coloring.
+Esperet and Parreau~\cite{ep} obtained $4(\Delta-1)$ for $\Delta\ge2$.
+Further probabilistic arguments appear in~\cite{bern,gkpt,flp}. Kirousis, Livieratos and
+Singh~\cite{kls} propose $3.142(\Delta-1)+1$. Uyar~\cite{uyar} identifies counterexamples
+to particular proof steps in three analyses and gives a codegree-dependent list bound.
+For total coloring, Li, Song and Miao~\cite{lsm} give bounds under girth restrictions.
 
-For Steiner triple systems, Bohman and Warnke~\cite{bw} and Glock, K\"uhn, Lo and
-Osthus~\cite{gklo} proved approximate high-girth existence. Kwan, Sah, Sawhney and
-Simkin~\cite{ksss} proved existence of full high-girth triple systems for admissible large
-orders. The general approximate and exact design results appear in~\cite{gjkkl,dp,designexist}.
-Our contribution in this setting is a probability estimate for specified blocks and holes in a
-packing of guaranteed density. Correspondence coloring and its distinction from list coloring
-are treated in~\cite{dvorak,bk}. Bonamy, Delcourt, Lang and Postle~\cite{bonamy} prove local
-list-size results for proper edge coloring.
-
-This unified monograph synthesizes and supersedes our three preliminary preprints:
-\emph{The asymptotic acyclic edge coloring conjecture}~\cite{pw}
-(doi:\,\href{https://doi.org/10.5281/zenodo.24993822}{10.5281/\allowbreak zenodo.24993822};
-version~2.0.0 doi:\,\href{https://doi.org/10.5281/zenodo.25002252}{10.5281/\allowbreak zenodo.25002252}),
-\emph{Joint estimates for conflict-free matchings}~\cite{prejoint}
-(doi:\,\href{https://doi.org/10.5281/zenodo.25000372}{10.5281/\allowbreak zenodo.25000372}), and
-\emph{The asymptotic list acyclic edge coloring conjecture}~\cite{prelist}
-(doi:\,\href{https://doi.org/10.5281/zenodo.25001269}{10.5281/\allowbreak zenodo.25001269}).
-The first resolved the ordinary-palette asymptotic conjecture via auxiliary palettes, the second
-supplied the shared-resource matching law, and the third developed the independent inspection
-and two-blank completion argument. Theorem~\ref{thm:meta}(c) extracts the incidence hypotheses
-needed for that inspection beyond graph lists, unifying all three lines alongside total
-coloring, Berge-acyclic hypergraphs, high-girth partial designs, and correspondence barriers.
+Bohman and Warnke~\cite{bw} and Glock, K\"uhn, Lo and Osthus~\cite{gklo} proved approximate
+high-girth existence for Steiner triple systems. Kwan, Sah, Sawhney and Simkin~\cite{ksss}
+proved existence of full high-girth triple systems for admissible large orders. For general
+approximate and exact design results see~\cite{gjkkl,dp,designexist}. In
+Theorem~\ref{thm:partial}(a) the additional conclusion is simultaneous control of specified
+blocks and holes in a packing of guaranteed density. Correspondence coloring and its
+distinction from list coloring are treated in~\cite{dvorak,bk}. Bonamy, Delcourt, Lang and
+Postle~\cite{bonamy} prove local list-size results for proper edge coloring.
 
 \Needspace{12\baselineskip}
 \part{Conflict-free matching machinery}
@@ -535,16 +519,14 @@ probability $\exp(-\Omega(d))$. A union bound gives the same type
 of tail for excess over $(1+\zeta)d$ at any of the $O(sQ+1)$ resources
 on candidate assignments at $v$.
 
-After short-cycle deletion two factors at one assignment have disjoint
-sets of other members, by the absence of four-cycles. Condition only
-on the initial sampling of this assignment. The probability of the
-initial presence of $b_j=\lfloor4\Gamma'd^{j-1}\rfloor+1$ rank-$j$
-factors with disjoint petals is at most
+After pruning, petals at one assignment are disjoint by the four-cycle test.
+Condition on sampling that assignment and put $b_j=\lfloor4\Gamma'd^{j-1}\rfloor+1$.
 \[
+ \Pr(\text{$b_j$ disjoint rank-$j$ petals are sampled})\le
  \frac{(\Gamma'D^{j-1}p^{j-1})^{b_j}}{b_j!}
        \le (\mathrm e/4)^{b_j}.
 \]
-This test dominates rejection at the factor cap without conditioning
+This union bound dominates rejection at the factor cap without conditioning
 on pruning. Summing over ranks and the at most $Q$ candidates completes
 the degree estimate.
 \end{proof}
@@ -642,8 +624,7 @@ pruned graph within bounded distance by their forward recursion.
 
 \subsection{Cutting paths between prescribed centers}\label{sec:moments}
 When vacancies are prescribed only at jobs and each assignment
-contains exactly one job, two blank centers cannot be at distance two. Even a two-resource
-assignment can cover both blank centers. Figure~\ref{fig:tree} shows the shared assignment $y$
+contains exactly one job, two blank centers cannot be at distance two. For vacancies at general resources, a single assignment of size two can cover both centers. Figure~\ref{fig:tree} shows the shared assignment $y$
 with one further incidence. Allowing the raw time
 of $y$ in both vacancy tests leaves them dependent, even when their
 incidence neighborhood is a tree. We partition according to the
@@ -1131,7 +1112,7 @@ alternating $u,v$-path off $uv$ of length $j-1$, $j\in J$.
 
 \subsection{Rooted moments before erasure}
 Let $\Phi$ be the partial coloring induced by $M_R$. In the three surplus regimes set
-$\rho=(\alpha^{-1}+(r-1)^{-1})/2$. At the exact list threshold set $\rho=(1-\xi/2)/(r-1)$. Put
+$\rho=(\alpha^{-1}+(r-1)^{-1})/2$. For partial list colorings at $Q=(r-1)D$ set $\rho=(1-\xi/2)/(r-1)$. Put
 \begin{equation}\label{eq:scales}
  \begin{gathered}
  p_*=\rho/D,\qquad \lambda=(r-1)\rho<1,\qquad
@@ -1145,7 +1126,7 @@ vacancies in total, since a record contains at most two traversals of length at 
 a bounded number of extra edges. We have $M=O((\log D)^5)\le D^\theta$ eventually. For any
 required fixed vacancy tolerance $\eta$, the surplus cases take $\xi,\zeta$ small enough that
 the final joint probability of a compatible union of $f$ assignments and $b$ vacant jobs is at
-most $p_*^f\eta^b$, by~\eqref{eq:joint}. At the exact threshold we use only the pin bound. Write
+most $p_*^f\eta^b$, by~\eqref{eq:joint}. For the partial coloring we use only the pin bound. Write
 $\gamma D$ for an allowed initial blank degree. Applying~\eqref{eq:trajectory} to the jobs
 incident with a fixed vertex gives this bound with stretched-exponential failure probability
 when $\xi,\zeta,\omega_0$ and the job-degree loss permit it.
@@ -1276,7 +1257,9 @@ We use the following calculation both for square arms and for longer surviving a
 preceding record stores its colored assignments, initial vacancies and all vertices of its
 recorded portions. Each type of name occurs $O_r(M)$ times. Suppose the new opposite $f$ is
 disjoint from the preceding vertex set (including $e$) and the current old portion consists of
-surviving assignments. Give $f$ a certificate for being blank. Its additional weight is at most
+surviving assignments. A witness erased with $f$ contains none of the surviving arms, since we erase every
+edge of the witness. Prescriptions already in the record have already been charged.
+The additional weight for certifying that $f$ is blank is at most
 \begin{equation}\label{eq:del}
  B_{\rm del}=
  \begin{cases}
@@ -1457,21 +1440,25 @@ color. At most $X_{uv}(g-1)\le\sigma D$ entries are lost. Thus at least $4\sigma
 D\ge3\sigma D$ remain, enough for a menu of exactly $q=\lceil\sigma D\rceil$ on every blank.
 
 \subsection{A variable avoidance inequality}
-For a finite family of bad events on independent variables, write $V_B$ for the support of $B$.
+For each event $B$ in a finite family of bad events on independent variables, choose a
+\emph{nonempty} support $V_B$, a set of variables that determines $B$.
 If for some $\omega>1$ each variable $e$ satisfies
 \begin{equation}\label{eq:charge}
                      \sum_{B:\, e\in V_B}\omega^{|V_B|}\Pr(B)\le\omega-1,
 \end{equation}
-all events can be avoided. In fact write $P(A)$ for the probability that no event supported
-inside $A$ occurs. Induct on $|A|$ to show $P(A)\ge P(A\setminus\{e\})/\omega$. Relative to
-avoiding the events inside $A\setminus\{e\}$, the loss to $B$ with $e\in V_B\subseteq A$ is at
-most $\Pr(B)P(A\setminus V_B)$ by independence. By induction $P(A\setminus
+there is positive probability of avoiding every event. This variable form of the local lemma
+is related to the cluster-expansion criterion~\cite{bfps}. Write $P(A)$ for the probability that no event supported
+inside $A$ occurs. Induct on $|A|$ to show $P(A)\ge P(A\setminus\{e\})/\omega$. An outcome counted by $P(A\setminus\{e\})$ and lost from $P(A)$ realizes some
+$B$ with $e\in V_B\subseteq A$ and avoids every event supported in $A\setminus V_B$.
+For each such $B$ this costs at most $\Pr(B)P(A\setminus V_B)$ by independence. By induction $P(A\setminus
 V_B)\le\omega^{|V_B|-1}P(A\setminus\{e\})$. Summing and using~\eqref{eq:charge} proves the
-assertion from $P(\varnothing)=1$. We use this same inequality for the fresh palette and for
+assertion, since nonempty supports give $P(\varnothing)=1$. We use this same inequality for the fresh palette and for
 recoloring.
 
 \begin{proof}[Completion of Theorem~\ref{thm:list}]
-Draw independently and uniformly from the $q$ entries on each blank. Set $\omega=2$ in~\eqref{eq:charge}.
+If there are no blanks, the coloring is already complete and acyclic. Otherwise draw
+independently and uniformly from the $q$ entries on each blank. Every remaining obstruction
+involves a blank and hence has nonempty support. Set $\omega=2$ in~\eqref{eq:charge}.
 Fix a blank root $e$. We bound its charges as follows.
 \begin{enumerate}
 \item An incident equality can involve only two blanks. An adjacent
@@ -1510,9 +1497,11 @@ Indeed $0<\sigma <1$ gives $8r_0/\sigma ,\,8r_0C_X/\sigma ^2\le8/10^5$ and the
 last term is at most $16/(10^5-2)$. The avoidance induction gives a
 complete proper coloring with every bichromatic cycle excluded.
 Every choice came from its edge list. This proves Theorem~\ref{thm:list}
-and the cutoff assertions of Corollary~\ref{cor:cutoff}. If the girth
-is at least the chosen $g$, there are no cycle factors of those ranks
-and the same proof uses $J=\varnothing$ throughout.
+and hence both cycle-length cutoffs in Corollary~\ref{cor:cutoff}.
+For its girth assertion take $g_E=g$. A short conflict of rank $j\in J$ would require an
+actual $j$-cycle in $G$, where $4\le j\le g-2$. At girth at least $g$ there are no such
+conflicts. Dropping these empty rank classes therefore leaves the list host and all its
+pruning and inspection tests unchanged. Erasure and completion still handle the longer cycles.
 
 \end{proof}
 \subsection{Resampling the completion}
@@ -1547,6 +1536,24 @@ Thus the expected number of resamplings is at most $\sum_B w_B<\infty$.
 This also proves termination with probability one.
 
 \subsection{A direct vertex-flagging reduction at logarithmic girth}\label{sec:flags}
+Why attach the reserve to vertex--label pairs? Two simpler ways of selecting reserve
+colors illustrate the difficulty.
+
+A global three-way partition of $[3Q]$ has a part containing an entire list when every
+$Q$-subset is represented. Failure already occurs on a cycle of exactly $2^D$ edges for
+$Q=\lceil\alpha D\rceil$, $1<\alpha\le5/4$. To see this, assign independent random $Q$-subsets
+of an alphabet of $N=12Q^2$ labels. For a fixed partition, a list misses its smallest part with
+probability at least $(2/3-1/(12Q))^Q\ge(7/8)(2/3)^Q$, so the probability that some partition
+makes every list meet all three parts is at most $3^N\exp[-(7/8)2^D(2/3)^Q]<1$ for large $D$. A
+disjoint $D$-star gives maximum degree exactly $D$.
+
+In the unrestricted-reserve recoloring calculation of Bernshteyn~\cite{bern,lcl}, switch with
+probability $u$ to a uniform reserve of size $q_3$ containing all working colors. Contraction of
+the additive continuation bound $\omega(1-u+uD/q_3)$ requires $\omega-1<\omega u(1-D/q_3)$. But
+incident equalities at two full-degree ends alone charge $2(D-1)\omega^2(2u-u^2)/q_3$, exceeding
+this slack for $D<q_3\le5D/4$ and large $D$. For $q_3\le D$ even the continuation bound fails to
+contract.
+
 At girth at least $C_E\log D$, the acyclic problem admits a direct
 reduction to proper asymptotic list edge coloring. Write
 $\epsilon=\alpha-1$ and $t_0=\epsilon/[8(1+\epsilon)]$. Independently
@@ -1655,8 +1662,7 @@ times in total gives the general mixed $2h$-cycle.}\label{fig:cycles}
 \end{figure}
 \subsection{Fresh-palette charges}
 The next count also applies to the bounded-codegree completion in Section~\ref{sec:berge}. A
-mixed cycle in a proper coloring with disjoint old and fresh palettes alternates between one old
-and one fresh color. Let $q\ge1$ be the common fresh palette size. At a blank root the four
+bichromatic cycle using both disjoint palettes must alternate between one old and one fresh color. Let $q\ge1$ be the common fresh palette size. At a blank root the four
 types of charge in~\eqref{eq:charge} with $\omega=2$ have bounds
 \begin{equation}\label{eq:fresh}
  \begin{gathered}
@@ -1848,7 +1854,7 @@ triple system on $n$ points, substitution of $r=3$ and $D=(n-1)/2$ into parts (a
 places the minimum strictly above $(3n-5)/4$ for $n\ge7$ and at most $(1+o(1))n$.
 \end{proof}
 
-\subsection{Partial coloring at the exact list threshold}
+\subsection{Partial edge colorings and Latin arrays}
 \begin{proof}[Proof of Theorem~\ref{thm:partial}(b)]
 It suffices to take $0<\varepsilon\le1/2$. Use $\gamma=\varepsilon/4$,
 $z=\varepsilon/16$ and $\xi=\varepsilon/16$. Use $C_0=r+1$ in $H_*$. Now
@@ -1868,20 +1874,26 @@ only used lists of size $Q$ on the two relevant parities, so it
 applies without a common palette.
 \end{proof}
 
-On $K_{n,n}$ with a common alphabet of $n$ symbols, Theorem~\ref{thm:partial}(b) fills at least
-$(1-\varepsilon)n$ cells in each row and column of a partial Latin
-square, without an alternating two-symbol cycle of any length.
-More generally on a bipartite host of degrees between
-$(1-D^{-\beta})D$ and $D$, for any fixed $\beta>0$, use error
-$\varepsilon/2$ in Theorem~\ref{thm:partial}(b). For large $D$ at least $(1-\varepsilon)D$
-entries per row and column are filled. The density here is measured
-relative to $D$, since a sparse host can occupy a vanishing fraction of
-the $n^2$ cells. Lists on a larger alphabet give a partial Latin
-array on that alphabet.
+\emph{A short proof for graphs.}
+For each $D$-element list on a simple graph, adjoin the same $\lfloor\varepsilon D\rfloor$
+fresh colors, chosen outside the union of all the original lists. Each enlarged list has
+$\lfloor(1+\varepsilon)D\rfloor$ colors. Apply Theorem~\ref{thm:list} with $E=\varepsilon$
+and delete the edges colored with a fresh color. Properness costs at most one edge per
+fresh color at each vertex, and deleting edges preserves acyclicity. Taking the graph to
+be $K_{n,n}$, with $D=n$, proves the array assertion even when the $n$-element lists differ
+from cell to cell. The two vertex classes are the rows and the columns. On a bipartite
+host of minimum degree at least $(1-D^{-\beta})D$, with $\beta>0$ fixed, use error
+$\varepsilon/2$. For large $D$ at least $(1-\varepsilon)D$ entries per row and column remain.
 
-Taking $D=n$ in the complete array, the same proof allows an arbitrary $n$-element list at each
-cell. Different alphabets on different cells enter the path counts only through the lists on the
-two chosen parities.
+\emph{A common alphabet.}
+Let $p$ be the least prime greater than $n$ and start with the addition table of
+$\mathbb F_p$. For distinct symbols $a,b$, two steps along the corresponding matchings take
+row $x$ first to column $a-x$, then to row $x+b-a$. Translation by $b-a$ has a single orbit,
+so the two symbols form a single cycle through all $p$ rows. Restrict to any $n$ rows and
+$n$ columns. Removing even one row breaks the unique cycle for each pair. Now keep any $n$
+symbols, erasing at most $p-n$ cells in each remaining row and column. The prime number theorem
+gives $p-n=o(n)$. This elementary example is related to the prime-order constructions for
+complete bipartite graphs in~\cite{amr,bc}.
 
 \section{High-girth packings and logarithmic configurations}\label{sec:design}
 \begin{proof}[Proof of Theorem~\ref{thm:partial}(a)]
@@ -1947,34 +1959,36 @@ We spell out the overlap requirement for applying the joint moments
 to counts. A witness $w=(F_w,H_w)$ specifies blocks present and
 resources vacant. Its weight is $p_{\rm des}^{|F_w|}\eta^{|H_w|}$, where
 $p_{\rm des}=(1-\xi/2)/D$ and $0<\eta\le1$. When combining witnesses keep
-the union of each kind of prescription. A union with incompatible
-pins or with a prescribed vacancy on a pin has probability zero.
+the union of each kind of prescription. Call a record compatible if its prescribed blocks
+form a packing of girth greater than $g$ and cover none of its prescribed vacancies.
+Every realized record is compatible.
 
 \begin{corollary}[Rooted logarithmic configurations]\label{cor:ext}
-At each specified ground vertex or resource fix a family of distinct
-witnesses, each of size at most $L_{\rm conf}=\lfloor(\log D)^2\rfloor$.
-Use $k=\lceil100(\log D)^3\rceil$ as in~\eqref{eq:scales}, and choose any integer
-$1\le k_0\le k$. Suppose that for every compatible
-record of fewer than $k_0$ distinct witnesses at that root with
-union $(P,V)$,
+At each specified ground vertex or resource fix a family of distinct witnesses, each of size
+at most $L_{\rm conf}=\lfloor(\log D)^2\rfloor$. Write $X$ for the number realized in this
+family. Use $k=\lceil100(\log D)^3\rceil$ as in~\eqref{eq:scales} and fix $1\le k_0\le k$.
+For each compatible record $\mathcal R$ of fewer than $k_0$ distinct witnesses in the family,
+let $(P,V)$ be its union and let $W(\mathcal R)$ consist of the unused witnesses whose
+addition leaves the record compatible. Suppose that for every such record, including the
+empty one,
 \begin{equation}\label{eq:ext}
- \sum_{w} p_{\rm des}^{|F_w\setminus P|}\eta^{|H_w\setminus V|}\le B.
+ \sum_{w\in W(\mathcal R)} p_{\rm des}^{|F_w\setminus P|}\eta^{|H_w\setminus V|}\le B.
 \end{equation}
-The sum is over unused witnesses compatible with the record. If their
-realized count is $X$, then
-$\Pr(X\ge k_0+10B)\le10^{-k_0}$ for $B>0$. For any polynomial
+Then $\Pr(X\ge k_0+10B)\le10^{-k_0}$ for $B>0$. For any polynomial
 number of such families per root, simultaneously at all roots and all
 lengths $j\le L_{\rm conf}$ the probability of any excess is at most
 $10^{-(\log D)^3}$ for large $D$ whenever $k_0\ge\lceil2(\log D)^3\rceil$.
 \end{corollary}
 \begin{proof}
 The union of $k_0$ witnesses has size at most $k_0L_{\rm conf}\le kL\le D^\theta$.
-Expand $(X)_{k_0}$ into ordered distinct witnesses and
-apply~\eqref{eq:design} to each union just once. Multiplying its
-successive new-prescription weights and summing by~\eqref{eq:ext}
-gives $\EE(X)_{k_0}\le B^{k_0}$. At the threshold the falling
-factorial is at least $(10B)^{k_0}$. The number of roots, lengths
-and specified families together is polynomial in $D$.
+Expand $(X)_{k_0}$ over ordered tuples of distinct witnesses. An incompatible union has
+probability zero. For a compatible tuple apply~\eqref{eq:design} just once to its union.
+Its weight factors into the weights of the new prescriptions at each successive extension.
+Starting with the empty record, summing over the allowed children of each prefix
+by~\eqref{eq:ext} gives $\EE(X)_{k_0}\le B^{k_0}$. At $X\ge k_0+10B$ the falling factorial
+is at least $(10B)^{k_0}$. Markov's inequality gives the claimed tail.
+The numbers of roots, lengths and families together are $D^{O(1)}$, and
+$D^{O(1)}10^{-k_0}\le10^{-(\log D)^3}$ for all large $D$ in the stated range.
 \end{proof}
 
 For example, if the sum of completion weights at length $j$ after
@@ -2019,7 +2033,9 @@ consecutive same-parity pairs and omit one same-parity diagonal match. Extend th
 separately on each pair of fibers. The successive tests all pass, while the omitted diagonal
 fails the pairwise test.
 \begin{proof}[Proof of Proposition~\ref{prop:star}]
-Take a $D$-star with full common lists of size $Q$ and fix a spoke.
+Fix $\alpha>1$ and $0<\nu<1$. On a $D$-star use full common lists of size
+$Q=\lceil\alpha D\rceil$ and independently sample assignments with probability $p=d/Q$,
+where $d=\lfloor D^\nu\rfloor$. Fix a root spoke.
 For one label any three sampled spokes form a triangle of conflicts.
 Subdividing its three conflicts into binary factors creates a simple
 incidence six-cycle. Conditional on the root assignment being sampled,
@@ -2029,8 +2045,9 @@ unconditionally is at most
 \[
  p\{(1-p)^{D-1}+(D-1)p(1-p)^{D-2}\}.
 \]
-Since $(D-1)p\sim d/\alpha$, the union bound over $Q$ labels tends to
-zero. Extra incidences only add possible reasons for deletion. A star
+An actual survivor must be sampled and have at most one other sampled spoke of its label,
+since two such spokes give the six-cycle through the root. Multiplying the displayed
+bound by $Q$ gives $O(d(1+d)e^{-c d})=o(1)$ for some $c>0$, as $(D-1)p\sim d/\alpha$. Extra incidences only add possible reasons for deletion. A star
 itself has infinite girth, and the same calculation applies at any
 full-degree vertex of a high-girth graph. In the list host one
 endpoint--color resource represents the entire star of conflicts.
@@ -2055,11 +2072,12 @@ For the finite ambient graph, take all reduced words of length at most
 $N$ on $D$ involutive letters (no consecutive repeated letter). For
 each letter, right multiplication and cancellation pair all words
 whose images remain in the ball. Extend this partial involution to a
-permutation by fixing the unpaired words. The finite group generated
-by the $D$ permutations has a simple $D$-regular Cayley graph. They
+permutation by fixing the unpaired words. In the graph on all permutations, join $\pi$ to $\pi s$ for each of the $D$
+involutions $s$. Starting at the identity reaches precisely the words in those generators.
+Thus the identity component is the Cayley graph of the subgroup they generate. They
 are distinct nonidentity involutions, and a nonempty reduced word of
 length at most $N$ moves the empty word to a word of positive length.
-Hence the girth exceeds $N$. Choosing $N$ greater than twice the
+Consequently this Cayley graph is simple, $D$-regular and has girth greater than $N$. Choosing $N$ greater than twice the
 required depth plus two supplies the desired tree ball. Extend the
 pair matchings arbitrarily elsewhere subject to keeping incident
 designated entries unmatched. The construction on the ball is preserved.
@@ -2074,14 +2092,11 @@ last bridge in a two-blank cycle. Propositions~\ref{prop:cover}--\ref{prop:tree}
 particular obstructions to transporting the proof.
 
 \subsection*{Finite verification}
-The accompanying deterministic program checks two seven-assignment trees by enumerating
-$78{,}125$ weighted tape outcomes on each. Both have 14 exact round marginals. The
-shared-vacancy tree has 22 directed message probabilities and a positive excess
-$138941/39202800$ for the product of the unpartitioned relaxed vacancy tests. The list tree has
-20 directed message probabilities and 24 relaxed indicator patterns. The tape-support tests on
-300 trees of each kind cover 18,034 general center pairs and 27,300 list center pairs. A
-five-vertex inspection example has an incidence circuit of length eight through a virtual factor
-and none through the virtual root.
+Two seven-assignment trees illustrate the role of a shared assignment. Exact enumeration
+of $78{,}125$ weighted outcomes on each tree recovers the round marginals. On the tree
+with shared vacancies the joint probability of the unpartitioned tests exceeds the product
+of their marginals by $138941/39202800$. The finite design examples permit direct enumeration
+of events prescribing both blocks and holes.
 
 \begin{center}
 \small
@@ -2097,41 +2112,35 @@ $1/100$ & 2{,}356{,}928 & 2{,}366{,}976 & $<0.095$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The table uses an outward rounding of the safe density and rational upper bounds on the
-geometric tails. The recorded degree examples test list rounding and deletion slack. The proof
-sets the asymptotic threshold after the calendar is fixed. Further checks cover 32 legality
-masks, 400 path-extraction positions, the two-color forest identity, rigid words on cycles of
-lengths three through nine, two-blank tracing and the completion charges. In the complete and
-tripartite design examples, respectively, 1,597 and 1,486 mixed events are tested on laws with
-2,100 and 3,024 packings. Seeded graph colorings illustrate pruning and deletion. The uniform
-probability estimates and asymptotic coloring theorems are proved analytically in
-Sections~\ref{sec:sample}--\ref{sec:design}.
+The table gives sufficient choices of $h$ and $g$ for five surpluses. It uses a
+downward-rounded safe density and rational upper bounds on the geometric tails.
+The asymptotic degree threshold is chosen after the sampling calendar has been fixed.
 
 \subsection*{Formal verification in Lean 4}
-Every numbered result in this monograph---Theorems~\ref{thm:meta}--\ref{thm:partial} (including
-both the arbitrary-list and ordinary-palette forms of Theorem~\ref{thm:list}, total coloring,
-Berge-acyclic hypergraph lower and upper bounds, high-girth complete and partite partial design
-laws, exact-threshold partial list coloring, and partial Latin arrays),
-Corollaries~\ref{cor:cutoff} and~\ref{cor:ext}, and Propositions~\ref{prop:cover}--\ref{prop:tree}---is
-formally verified end-to-end in Lean~4 (\texttt{v4.35.0} with Mathlib) in the accompanying
-\texttt{lean/} bundle ($60$ source files, $54{,}058$ lines, $4{,}144$ \texttt{CFJM.*}
-declarations). All statements in \texttt{CFJM/SpecGate.lean} are written directly on Mathlib
-\texttt{SimpleGraph}, \texttt{Finset}, \texttt{Fintype}, and a three-field finite distribution
-record, and are definitionally locked by \texttt{rfl} in \texttt{CFJM/FinalTheorem.lean}. The
-formalization builds with zero warnings under \texttt{lake --wfail build}, contains zero
-\texttt{sorry}, custom \texttt{axiom}, or \texttt{native\_decide} occurrences, and depends
-strictly on Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}. Its exported proof bundle ($7{,}582{,}969$ lines, $401{,}556{,}229$ bytes)
-is independently re-verified by \texttt{leanchecker} (standard, \texttt{--fresh}, and
-\texttt{leanchecker-paranoid}) and by the independent Rust external kernel \texttt{nanoda\_bin}
-across $36{,}868$ declarations with zero typechecking errors.
+The Lean development proves Theorems~\ref{thm:meta}--\ref{thm:partial}, including the
+list and ordinary coloring bounds, the Latin-array specialization and both design models.
+For Corollary~\ref{cor:cutoff} it proves the two length cutoffs and identifies the list host
+at the girth cutoff with the host having no short conflicts. The same erasure and completion
+theorems apply to this host. For Corollary~\ref{cor:ext}, Theorem~\ref{thm:partial}(a)
+supplies the packing law. The extension bound~\eqref{eq:ext} is a hypothesis on the
+chosen witness families. The formal proof discards incompatible extensions and bounds
+the union of the exceptional events over polynomially many roots, lengths and families.
 
+For the correspondence obstructions, the formalization proves Proposition~\ref{prop:cover},
+bounds the probability of survival under the actual incidence pruning in
+Proposition~\ref{prop:star}, and constructs a connected Cayley graph with exactly $D-1$
+alternating forward extensions at every internal prefix in Proposition~\ref{prop:tree}.
+The addition-table argument in Section~\ref{sec:berge} gives a separate elementary proof of
+the common-alphabet special case.
+
+\Needspace{7\baselineskip}
 \subsection*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the matching and coloring
 problems, directed the proof strategy, and take responsibility for the content of the paper. AI
 assistants (Codex and Antigravity) contributed to proof exploration, verification scripting,
 Lean~4 formalization, and manuscript drafting.
 
+\Needspace{10\baselineskip}
 {\small
 \begin{thebibliography}{99}
 \setlength{\itemsep}{5pt plus .4pt}
@@ -2143,6 +2152,9 @@ Lean~4 formalization, and manuscript drafting.
 \bibitem{asz} N. Alon, B. Sudakov and A. Zaks.
 \href{https://doi.org/10.1002/jgt.1010}{Acyclic edge colorings of graphs}.
 \emph{J. Graph Theory} \textbf{37} (2001), no.~3, 157--167.
+\bibitem{bc} M. Basavaraju and L. S. Chandran.
+\href{https://doi.org/10.1016/j.disc.2009.01.014}{A note on acyclic edge coloring of complete
+bipartite graphs}. \emph{Discrete Math.} \textbf{309} (2009), no.~13, 4646--4648.
 \bibitem{bern} A. Bernshteyn.
 \href{https://doi.org/10.1016/j.disc.2016.05.002}{New bounds for the acyclic chromatic index}.
 \emph{Discrete Math.} \textbf{339} (2016), no.~10, 2543--2552.
@@ -2155,6 +2167,9 @@ Preprint \href{https://arxiv.org/abs/1601.05481}{arXiv:1601.05481}.
 \href{https://doi.org/10.17377/mattrudy.2018.21.202}{On differences between DP-coloring and list coloring}.
 \emph{Mat. Tr.} \textbf{21} (2018), no.~2, 61--71.
 \href{https://arxiv.org/abs/1705.04883}{arXiv:1705.04883}.
+\bibitem{bfps} R. Bissacot, R. Fern\'andez, A. Procacci and B. Scoppola.
+\href{https://doi.org/10.1017/S0963548311000253}{An improvement of the Lov\'asz local lemma via
+cluster expansion}. \emph{Combin. Probab. Comput.} \textbf{20} (2011), no.~5, 709--719.
 \bibitem{bw} T. Bohman and L. Warnke.
 \href{https://doi.org/10.1112/jlms.12242}{Large girth approximate Steiner triple systems}.
 \emph{J. Lond. Math. Soc.} \textbf{100} (2019), no.~3, 895--913.
@@ -2214,7 +2229,7 @@ Steiner triple systems}.
 \emph{J. Combin. Theory Ser. A} \textbf{73} (1996), no.~1, 1--59.
 \bibitem{kls} L. Kirousis, J. Livieratos and A. Singh.
 An improvement on the bound for the acyclic chromatic index.
-\href{https://arxiv.org/abs/2602.14859v1}{arXiv:2602.14859v1} (2026).
+\href{https://arxiv.org/abs/2602.14859}{arXiv:2602.14859} (2026).
 \bibitem{ksss} M. Kwan, A. Sah, M. Sawhney and M. Simkin.
 \href{https://doi.org/10.4007/annals.2024.200.3.4}{High-girth Steiner triple systems}.
 \emph{Ann. of Math.} \textbf{200} (2024), no.~3, 1059--1156.
@@ -2226,16 +2241,14 @@ An improvement on the bound for the acyclic chromatic index.
 \href{https://doi.org/10.1145/1667053.1667060}{A constructive proof of the general Lov\'asz local lemma}.
 \emph{J. ACM} \textbf{57} (2010), no.~2, article 11, 1--15.
 \bibitem{pw} Q. Peng and P. Wu.
-\href{https://doi.org/10.5281/zenodo.24993822}{The asymptotic acyclic edge coloring conjecture}.
-Zenodo (2026), concept doi:\href{https://doi.org/10.5281/zenodo.24993822}{10.5281/zenodo.24993822};
-version 2.0.0 doi:\href{https://doi.org/10.5281/zenodo.25002252}{10.5281/zenodo.25002252}.
+\href{https://doi.org/10.5281/zenodo.25002252}{The asymptotic acyclic edge coloring conjecture}.
+Zenodo (2026).
 \bibitem{prejoint} Q. Peng and P. Wu.
 \href{https://doi.org/10.5281/zenodo.25000372}{Joint estimates for conflict-free matchings}.
-Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25000372}{doi:10.5281/zenodo.25000372}.
+Zenodo (2026).
 \bibitem{prelist} Q. Peng and P. Wu.
 \href{https://doi.org/10.5281/zenodo.25001269}{The asymptotic list acyclic edge coloring
-conjecture}. Zenodo (2026),
-\href{https://doi.org/10.5281/zenodo.25001269}{doi:10.5281/zenodo.25001269}.
+conjecture}. Zenodo (2026).
 \bibitem{sw} X.-Y. Sun and J.-L. Wu.
 \href{https://doi.org/10.1007/s10114-011-8640-y}{Acyclic total colorings of planar graphs
 without $l$ cycles}.
@@ -2247,6 +2260,6 @@ inequalities in product spaces}.
 \bibitem{uyar} A. Uyar.
 \href{https://doi.org/10.5281/zenodo.24852121}{Formal counterexamples to proof steps in acyclic
 edge coloring and a codegree-dependent list-coloring bound}.
-Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24852121}{doi:10.5281/zenodo.24852121}.
+Zenodo (2026).
 \end{thebibliography}}
 \end{document}

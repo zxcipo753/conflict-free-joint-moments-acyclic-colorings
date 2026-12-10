@@ -1,10 +1,10 @@
 {
-  "title": "Joint estimates for conflict-free matchings and asymptotic acyclic colorings",
+  "title": "Conflict-free matchings and asymptotically optimal acyclic list edge coloring",
   "resource_type": {
     "id": "publication-preprint"
   },
-  "publication_date": "2026-12-10",
-  "version": "2.0.0",
+  "publication_date": "2026-12-11",
+  "version": "2.1.0",
   "publisher": "Zenodo",
   "creators": [
     {
@@ -55,13 +55,20 @@
       }
     }
   ],
-  "description": "We construct a local distribution on conflict-free matchings with joint upper bounds for prescribed assignments and uncovered resources, including resources that one assignment can cover together. Independent inspection gives a positive density of safe original choices under a summable conflict-link bound, uniformly in the short-cycle cutoff. For simple graphs these estimates resolve the asymptotic acyclic edge coloring conjecture in both the ordinary-palette and arbitrary-list settings, giving a'(G) <= ch'_a(G) <= floor((1 + o(1)) Delta) uniformly in graph order and the union of the lists. A proper total coloring with (1 + o(1)) Delta colors ensures that every cycle uses at least four colors in total and at least three edge colors. For r-uniform hypergraphs with bounded pair codegrees, (r - 1 + o(1)) times the maximum degree suffices to exclude bichromatic Berge cycles of length at least four, and partial list colorings at the exact threshold (r - 1) D leave o(D) blanks per vertex, including partial Latin arrays without alternating two-symbol cycles. Further applications yield mixed block-inclusion and resource-vacancy probability estimates for dense high-girth partial designs and transversal packings, together with explicit countermodels for pairwise correspondence covers. This unified monograph synthesizes and supersedes the three preliminary preprints on ordinary acyclic edge coloring, joint estimates for conflict-free matchings, and asymptotic list acyclic edge coloring.",
+  "description": "<p>For every fixed ε &gt; 0 and all sufficiently large maximum degrees Δ, a finite simple graph admits an acyclic edge coloring from arbitrary lists of ⌊(1 + ε)Δ⌋ colors. The threshold is uniform in the graph order and the size of the list alphabet. A conflict-free matching law bounds joint assignments and vacancies, including when one assignment meets several prescribed resources. Independent inspection gives individually safe choices from the original lists under a summable bound on conflict links.</p><p>Applications include asymptotic acyclic total coloring, Berge-acyclic coloring for uniform hypergraphs of bounded pair codegree, and inclusion and vacancy estimates for dense high-girth partial designs. For fixed uniformity r and bounded pair codegree, lists of size (r − 1)Δ suffice for a partial coloring that leaves o(Δ) blanks at each vertex.</p><p>This revision sums over compatible extensions in the rooted configuration bound and gives a simultaneous estimate for polynomially many roots, lengths and witness families. It also gives a short proof of the graph case of the partial list-coloring theorem and an elementary prime addition-table construction for its common-alphabet array specialization.</p>",
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
   "subjects": [
     {
       "subject": "Conflict-free hypergraph matching"
-    },
-    {
-      "subject": "Acyclic edge coloring"
     },
     {
       "subject": "Acyclic list edge coloring"
@@ -91,27 +98,7 @@
       "subject": "05C65"
     }
   ],
-  "languages": [
-    {
-      "id": "eng"
-    }
-  ],
-  "rights": [
-    {
-      "id": "cc-by-4.0"
-    }
-  ],
   "related_identifiers": [
-    {
-      "identifier": "10.5281/zenodo.24993822",
-      "scheme": "doi",
-      "relation_type": {
-        "id": "isderivedfrom"
-      },
-      "resource_type": {
-        "id": "publication-preprint"
-      }
-    },
     {
       "identifier": "10.5281/zenodo.25002252",
       "scheme": "doi",
@@ -140,6 +127,16 @@
       },
       "resource_type": {
         "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/conflict-free-joint-moments-acyclic-colorings",
+      "scheme": "url",
+      "relation_type": {
+        "id": "issupplementto"
+      },
+      "resource_type": {
+        "id": "software"
       }
     }
   ]

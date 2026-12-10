@@ -1,9 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript listed under preferred-citation."
 type: software
-title: "Joint estimates for conflict-free matchings and asymptotic acyclic colorings"
-version: "2.0.0"
-date-released: "2026-12-10"
+version: "2.1.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/zxcipo753/conflict-free-joint-moments-acyclic-colorings"
+title: "Conflict-free matchings and asymptotically optimal acyclic list edge coloring"
+
 authors:
   - family-names: Peng
     given-names: Qian
@@ -31,7 +33,7 @@ keywords:
 license: MIT
 preferred-citation:
   type: unpublished
-  title: "Joint estimates for conflict-free matchings and asymptotic acyclic colorings"
+  title: "Conflict-free matchings and asymptotically optimal acyclic list edge coloring"
   authors:
     - family-names: Peng
       given-names: Qian
@@ -41,7 +43,9 @@ preferred-citation:
       given-names: Peiwei
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
-  date-released: "2026-12-10"
-  version: "2.0.0"
+  version: "2.1.0"
+  date-released: "2026-12-11"
+  doi: "10.5281/zenodo.25052847"
+
   license: CC-BY-4.0
   filename: "conflict_free_joint_moments_acyclic_colorings.pdf"

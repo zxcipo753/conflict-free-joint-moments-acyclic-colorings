@@ -1228,7 +1228,7 @@ private theorem acyclic_of_avoid_pools
         exact hAvoidMulti A hA_in hA_holds
 
 /-- Complete `Φ₁` into a full acyclic list edge coloring via Section 5.2's 4-charge variable LLL. -/
-private theorem complete_list_coloring_of_erasure
+theorem complete_list_coloring_of_erasure
     {D : ℕ} (hD : 1 ≤ D)
     {σ C_X r₀ b₀ : ℝ} (hσ0 : 0 < σ) (hσ1 : σ < 1) (hCX : 0 < C_X)
     (hr₀ : r₀ = σ ^ 2 / (100000 * (1 + C_X))) (hb₀ : b₀ = σ ^ 2 / 256)

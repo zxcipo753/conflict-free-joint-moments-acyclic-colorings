@@ -11,7 +11,7 @@ import CFJM.DesignsAndBarriers.PropTree
 Exports `CFJM.DesignsAndBarriers.pkg : CFJM.Contracts.MetaTheoremPkg → CFJM.Contracts.DesignsAndBarriersPkg.{u, v}`
 covering Sections 8 and 10 of `conflict_free_joint_moments_acyclic_colorings.tex`:
 - **Theorem 5(a) (`thm:partial`(a))**: Complete & Partite high-girth partial design laws (`theorem5a_designs`).
-- **Corollary 8.1 (`cor:ext`)**: Rooted logarithmic configurations under the mixed law `(1.5)` (`corollary8_log_conf`).
+- **Corollary 9.1 (`cor:ext`)**: Rooted logarithmic configurations under the mixed law `(1.4)` (`corollary8_log_conf`).
 - **Proposition 6 (`prop:cover`)**: Incident-pair correspondence barriers on `C₄` (`prop6_cover`).
 - **Proposition 7 (`prop:star`)**: Binary-factor `D`-star collapse under short-cycle pruning (`prop7_star`).
 - **Proposition 8 (`prop:tree`)**: Full-branching tree ball inside a finite high-girth `D`-regular Cayley graph (`prop8_tree`).

@@ -1,34 +1,40 @@
-# Joint estimates for conflict-free matchings and asymptotic acyclic colorings
+# Conflict-free matchings and asymptotically optimal acyclic list edge coloring
 
-Qian Peng and Peiwei Wu · December 10, 2026 · Version 2.0.0
+Qian Peng and Peiwei Wu. *Conflict-free matchings and asymptotically optimal acyclic list edge coloring*. Zenodo, 2026. [Version DOI 10.5281/zenodo.25052847](https://doi.org/10.5281/zenodo.25052847).
 
-[Read the manuscript](conflict_free_joint_moments_acyclic_colorings.pdf) · [LaTeX source](conflict_free_joint_moments_acyclic_colorings.tex) · [Lean 4 formalization](lean/CFJM/FinalTheorem.lean) · [Citation metadata](CITATION.cff)
+[Manuscript](conflict_free_joint_moments_acyclic_colorings.pdf) · [LaTeX source](conflict_free_joint_moments_acyclic_colorings.tex) · [Formal statements](lean/CFJM/FinalTheorem.lean) · [Citation metadata](CITATION.cff)
 
-A local law for conflict-free matchings controls assignments and vacancies in the same event, even when one assignment can cover several prescribed resources. Independent inspection at a job certifies a positive density of safe original choices before the short-cycle cutoff is fixed. These two estimates support one cycle-and-path erasure argument resolving the asymptotic acyclic edge coloring conjecture in both the ordinary-palette and arbitrary-list settings ($a'(G) \le \operatorname{ch}'_a(G) \le \lfloor(1+E)D\rfloor$), together with asymptotic acyclic total coloring ($\chi''_a(G) \le (1+E)D$), bounded-codegree Berge-acyclic hypergraph edge coloring, and exact-threshold partial list colorings / partial Latin arrays. Applied directly to packings, the law gives mixed block-inclusion and resource-vacancy bounds for dense high-girth partial designs.
+For every fixed $E>0$ and sufficiently large maximum degree $D$, a simple graph has an acyclic edge coloring from arbitrary lists of $\lfloor(1+E)D\rfloor$ colors, uniformly in the order of the graph and the list alphabet. The matching law controls joint assignments and vacancies. Independent inspection gives safe original choices in one-job hosts under a summable weighted link bound. The applications include total coloring, Berge-acyclic hypergraph coloring, and dense high-girth partial designs with controlled inclusion and vacancy probabilities. Theorem 5(b) gives partial colorings from lists of size $(r-1)D$ for fixed uniformity and bounded pair codegree. For simple graphs its array specialization also has a direct proof by adjoining and then erasing fresh colors.
 
-The graph bound holds uniformly in graph order and list alphabet. The hypergraph results distinguish full coloring with a fixed surplus from partial coloring at list size $(r-1)D$. The section on correspondence covers gives explicit obstructions for binary pruning and unique alternating continuation. This definitive unified monograph synthesizes and supersedes our three preliminary preprints: the [ordinary acyclic edge coloring preprint](https://doi.org/10.5281/zenodo.24993822) ([version 2.0.0](https://doi.org/10.5281/zenodo.25002252)), the [matching preprint](https://doi.org/10.5281/zenodo.25000372), and the [list-coloring preprint](https://doi.org/10.5281/zenodo.25001269).
+## Related preprints
 
-## Formal verification in Lean 4
+The ordinary-palette proof used two fresh palettes. Its concept DOI is [10.5281/zenodo.24993822](https://doi.org/10.5281/zenodo.24993822). The version cited in the paper is [the published 2.0.0 record](https://doi.org/10.5281/zenodo.25002252). The other two distinct preprints are [Joint estimates for conflict-free matchings](https://doi.org/10.5281/zenodo.25000372) and [The asymptotic list acyclic edge coloring conjecture](https://doi.org/10.5281/zenodo.25001269). The first developed the shared-resource law and its design, total-coloring and hypergraph applications. The second established the graph-list bound through independent inspection and two-blank tracing. Theorem 1(c) of the present work formulates the inspection principle for bounded-rank one-job hosts.
 
-The standalone [`lean/`](lean/) directory contains a complete, end-to-end Lean 4 formalization (`leanprover/lean4:v4.35.0`, Mathlib `56a05855ea17e0b0958f73ec801ae140b0a1679`) covering **100% of the numbered results** in the monograph:
+## Lean verification
 
-- **Theorem 1** (`CFJM.theorem1_meta`): conflict-free matching joint inclusion/vacancy estimates, simultaneous trajectories, prefix legality, and rank-independent safe original choices.
-- **Theorem 2 & Corollary 1.1** (`CFJM.theorem2_list_acyclic`, `CFJM.theorem2_ordinary_acyclic_edge`, `CFJM.corollary1_cutoff_girth`): asymptotic acyclic edge coloring from arbitrary edge lists and for ordinary palettes ($a'(G) \le \lfloor(1+E)D\rfloor$), plus cycle-length cutoffs and high-girth specialization.
-- **Theorem 3** (`CFJM.theorem3_total_acyclic`): asymptotic acyclic total coloring with $\le (1+E)D$ colors (every cycle uses $\ge 4$ total colors and $\ge 3$ edge colors).
-- **Theorem 4** (`CFJM.theorem4a_berge_lower`, `CFJM.theorem4b_berge_upper`): regular linear Berge-acyclic lower bound and bounded-codegree $(r-1+E)D$ upper bound.
-- **Theorem 5 & Corollary 9.1** (`CFJM.theorem5a_designs`, `CFJM.corollary8_log_conf`, `CFJM.theorem5b_partial_list`, `CFJM.theorem5b_partial_latin`): complete and partite high-girth partial design laws, rooted logarithmic configurations, exact-threshold partial list coloring, and partial Latin arrays.
-- **Section 10** (`CFJM.section10_prop6_cover`, `CFJM.section10_prop7_star`, `CFJM.section10_prop8_tree`): all three pairwise correspondence (DP) barrier propositions.
+The build uses Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The [final module](lean/CFJM/FinalTheorem.lean) assembles its matching, erasure, coloring and packing inputs from proved theorems. The original existence and single-family interfaces remain available alongside the following manuscript-level exports.
 
-| Verification metric | Recorded result |
+| Result | Public declaration | Scope |
+| --- | --- | --- |
+| Theorems 1–5 | theorem1_meta, theorem2_list_acyclic, theorem2_ordinary_acyclic_edge, theorem3_total_acyclic, theorem4a_berge_lower, theorem4b_berge_upper, theorem5a_designs, theorem5b_partial_list, theorem5b_partial_latin | Includes the graph bounds, both high-girth design models, arbitrary partial edge lists and the array specialization. |
+| Corollary 1.1 | corollary1_cutoff_girth, corollary1_girth_empty_host | Fixed and logarithmic cutoffs and arbitrary-alphabet existence. In the finite graph and label indexing of the construction, the very same erasure cutoff gives the empty-conflict host for every working list and a completed coloring. |
+| Corollary 9.1 | corollary9_compatible_root, corollary9_simultaneous | Compatible children alone enter the extension sum. Complete and partite packing rules prove closure under restriction and monotonicity of vacancies. Theorem 5(a) supplies the mixed law and support conditions. Inequality (9.1) is a hypothesis on the witness family. The simultaneous export allows a polynomial number of indexed triples (root, length, family) and uses the paper's logarithmic moment range. |
+| Proposition 6 | section10_prop6_cover | The two incident-cover obstructions on a four-cycle. |
+| Proposition 7 | proposition7_pruning | A triangle of sampled same-label spokes gives an actual six-cycle in the binary incidence graph. Survival after stage-one pruning satisfies the explicit binomial estimate and the vanishing tail. |
+| Proposition 8 | proposition8_cayley | The ambient graph is a connected Cayley graph of a finite group with distinct involutive generators. Degree, independent girth target, the exact count of forward neighbors and both alternating-extension conditions hold for the same graph and cover. |
+
+The declarations above are in the CFJM namespace. The elementary prime addition-table construction in Section 8 is an alternative mathematical proof. The separate deterministic finite checks retain the safe-density exponent $-10/(\alpha-1)$ used in the manuscript.
+
+| Verification | Result for these sources |
 | --- | --- |
-| Lean source files / total lines | `60` files / `54,058` lines (`4,144` `CFJM.*` declarations) |
-| Forbidden tokens (`sorry`, `admit`, custom `axiom`, `native_decide`, `unsafe`, `extern`) | `0` |
-| Kernel axioms across all `CFJM.*` declarations | Strictly `[propext, Classical.choice, Quot.sound]` |
-| Spec-Gate locks (`lean/CFJM/FinalTheorem.lean`) | Definitional `rfl` directly on Mathlib `SimpleGraph`, `Finset`, `Fintype`, `FinDist` |
-| `lake --wfail build CFJM CFJM.FinalTheorem` | Exit `0`, `0` warnings (`2,426` jobs) |
-| `leanchecker` / `leanchecker-paranoid` / `leanchecker --fresh` | Exit `0` (all accepted) |
-| Rust external kernel `nanoda_bin` (`unpermitted_axiom_hard_error = true`) | `36,868` declarations checked, `0` typechecker errors (`11.71s`) |
-| Export bundle (`leanexport CFJM.FinalTheorem`) | `7,582,969` lines (`401,556,229` B), SHA-256 `e4d554fd8495e5190b25b1a47c2359cfc08600e87f5af7d235a80d7283f11476` |
+| Source audit | 63 Lean files, 54,441 lines, zero forbidden constructs |
+| Warning-as-error build | Passed |
+| Axiom audit | 4,205 public-namespace declarations inspected. The union of their axiom sets was propext, Classical.choice and Quot.sound. |
+| Independent checks | leanchecker from export, the paranoid checker and fresh-module checking all passed |
+| Rust external kernel | nanoda checked 37,471 declarations with zero typechecking errors |
+| Proof export | 7,658,296 lines, 405,624,812 bytes, SHA-256 f0153237a67edacc2943a3a6f15703d8d199eaa35f29edb2f40299ccf2beb957 |
+
+The [Lean results](lean/lean_verification_summary.json) record the run. All strengthened declarations are included in the axiom audit and certificate export.
 
 ## Finite verification
 
@@ -69,19 +75,21 @@ The five surplus examples give the following even two-blank cutoff and multiple-
 
 ## Reproduction
 
-Run the following commands from the repository root. The Python verifier's standard output must match the recorded JSON byte for byte. The Tectonic source embeds all four figures and its bibliography. The Lean 4 script runs all 6 verification stages (source audit, `lake --wfail build`, axiom check, `leanexport`, `leanchecker` / `leanchecker-paranoid`, and `nanoda_bin`).
+The checksum file inside the source archive covers the project files. The separate checksum file attached to the release covers the downloadable assets. Check it before rerunning the verifiers because the Lean run records elapsed times. The Python verification output is deterministic. The TeX source includes its bibliography and all four figures.
 
 ~~~sh
-OMP_NUM_THREADS=1 python3 -B verify_unified_conflict_free_acyclic.py --output - | cmp verification_summary.json -
-SOURCE_DATE_EPOCH=1796860800 tectonic conflict_free_joint_moments_acyclic_colorings.tex
-(cd lean && python3 check_lean.py)
 shasum -a 256 -c SHA256SUMS.txt
+python3 -B verify_unified_conflict_free_acyclic.py --output - | cmp verification_summary.json -
+export SOURCE_DATE_EPOCH=1796860800
+tectonic -X compile --keep-intermediates conflict_free_joint_moments_acyclic_colorings.tex
+tectonic -X compile --reruns 2 --keep-intermediates --keep-logs conflict_free_joint_moments_acyclic_colorings.tex
+(cd lean && python3 check_lean.py)
 ~~~
 
-The release PDF was built with Tectonic 0.17.0.
+The PDF was built with Tectonic 0.17.0. The full Lean audit also uses leanexport, leanchecker, leanchecker-paranoid and nanoda_bin on PATH through the project toolchain.
 
 ## Authors and license
 
-Qian Peng is the corresponding author at qianpeng@student.unimelb.edu.au. [Qian Peng's ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu's ORCID](https://orcid.org/0009-0008-3096-1669)
+Qian Peng is the corresponding author. [Email](mailto:qianpeng@student.unimelb.edu.au) · [Qian Peng's ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu's ORCID](https://orcid.org/0009-0008-3096-1669)
 
-The manuscript, figures, documentation and JSON files use CC BY 4.0. The Python verifier and all Lean 4 source files and verification scripts under `lean/` use the MIT License. [License terms](LICENSE)
+The manuscript, figures, documentation and JSON files use CC BY 4.0. The Python verifier and the Lean source and verification scripts use the MIT License. [License terms](LICENSE)

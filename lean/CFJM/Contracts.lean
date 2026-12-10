@@ -924,7 +924,7 @@ structure ColoringAppsPkg where
 /-! ## Section 8: Designs & Barriers Contract (`DesignsAndBarriersPkg`) -/
 
 /-- **`CFJM.DesignsAndBarriers` Export Contract**:
-Sections 8 & 10: Theorem 5(a) (Complete & Partite high-girth design laws), Corollary 8.1
+Sections 9 and 10: Theorem 5(a) (Complete & Partite high-girth design laws), Corollary 9.1
 (rooted logarithmic configurations), and all three DP correspondence barriers (Propositions 6–8). -/
 structure DesignsAndBarriersPkg where
   theorem5a_designs : Theorem5aDesignStmt

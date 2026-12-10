@@ -897,7 +897,7 @@ private theorem partite_design_law (hmeta : Theorem1MetaStmt.{0, 0})
 end Designs
 
 /-- **Theorem 5(a) (`thm:partial`(a))**: High-girth partial design laws with guaranteed packing
-density `(1 - γ) N / s`, girth `> g`, and mixed inclusion/vacancy estimate `(1.5)`, for both
+density `(1 - γ) N / s`, girth `> g`, and mixed inclusion/vacancy estimate `(1.4)`, for both
 the complete model and the partite transversal model. -/
 theorem theorem5a_designs (metaPkg : CFJM.Contracts.MetaTheoremPkg) : Theorem5aDesignStmt := by
   intro q r g γ η hr hrq hg hγ hη

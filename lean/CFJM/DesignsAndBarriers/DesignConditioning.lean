@@ -8,7 +8,7 @@ Provides two reusable engines shared by BOTH the Complete and Partite design mod
    and `γ, η > 0`, produces uniform `ξ, θ > 0` and thresholds `D_min, N_min` such that any
    regular uniform host `H` with `D_min ≤ D` and `N_min ≤ |Res|` has a conditioned law
    `μ : FinDist (Finset Assign)` supported on conflict-free matchings of size
-   `≥ (1 - γ) |Res| / hp.s` and satisfying the mixed moment bound `(1.5)`.
+   `≥ (1 - γ) |Res| / hp.s` and satisfying the mixed moment bound `(1.4)`.
 2. `PointDesign`: generic point-set conflict family (`minGirthConflicts`), equivalence with
    `HasGirthGt`, absence of size-2 conflicts (`pairNbrs = ∅`), and the uniform pin-degree
    upper bound for both 1-pin `(C2)` and multi-pin `(C3)`.

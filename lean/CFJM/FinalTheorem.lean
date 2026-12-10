@@ -6,25 +6,17 @@ import CFJM.Legality
 import CFJM.Erasure
 import CFJM.ColoringApps
 import CFJM.DesignsAndBarriers
+import CFJM.DesignsAndBarriers.PackingFamilies
+import CFJM.DesignsAndBarriers.StarPruning
+import CFJM.Erasure.ShortGirth
 
 /-!
-# CFJM Final Theorem Assembly & Definitional `rfl` Spec-Gate
+# Conflict-free matchings and asymptotically optimal acyclic list edge coloring
 
-Wires together the complete modular formalization of
-*Joint estimates for conflict-free matchings and asymptotic acyclic colorings*:
-
-- `CFJM.Pruning` (Section 2 host pruning, locality, retained-degree concentration, and short-circuit tails),
-- `CFJM.Nibble` (Sections 3.1–3.2 synchronous local tree nibble, joint estimates, and trajectories),
-- `CFJM.Legality` (Sections 3.3–3.4 prefix legality, rank-independent safe choices, and Theorem 1 assembly),
-- `CFJM.Erasure` (Sections 4–7 simultaneous post-erasure partial colorings across all four regimes),
-- `CFJM.ColoringApps` (Sections 5–7 asymptotic acyclic list/ordinary edge coloring, acyclic total coloring,
-  Berge-acyclic hypergraph edge coloring lower and upper bounds, exact-threshold partial list coloring,
-  and partial Latin arrays),
-- `CFJM.DesignsAndBarriers` (Sections 8 & 10 high-girth complete/partite partial design laws,
-  rooted logarithmic configurations, and pairwise correspondence barriers).
-
-Every single numbered Theorem (1–5), Corollary (1.1, 8.1), and Proposition (6–8) is exported at full
-universe generality and locked definitionally (`rfl`) against its `CFJM.SpecGate` statement.
+This module assembles the matching, erasure, coloring and design theorems from their
+proofs. It exports both the historical interfaces and the stronger manuscript statements
+for Corollaries 1.1 and 9.1 and Propositions 7 and 8. The constructive graph host uses
+finite indices. The graph coloring conclusion also has a universe-polymorphic interface.
 -/
 
 namespace CFJM
@@ -94,17 +86,16 @@ theorem theorem4b_berge_upper : Theorem4bBergeUpperStmt.{u, v} :=
   lift_theorem4b_berge.{u, v} (coloringAppsPkg.{0, 0, 0}.theorem4b_berge_upper)
 
 /-- **Theorem 5(a) (`thm:partial`(a))**: High-girth complete and partite partial design laws
-with packing density `(1 - γ) N / s`, girth `> g`, and mixed inclusion/vacancy estimate `(1.5)`. -/
+with packing density `(1 - γ) N / s`, girth `> g`, and mixed inclusion/vacancy estimate `(1.4)`. -/
 theorem theorem5a_designs : Theorem5aDesignStmt :=
   (designsAndBarriersPkg.{0, 0}).theorem5a_designs
 
-/-- **Corollary 8.1 (`cor:ext`)**: Rooted logarithmic configurations under the mixed design law
-`(1.5)`, for arbitrary finite `Block : Type u`, `Res : Type v`. -/
+/-- **Corollary 9.1 (`cor:ext`)**: Rooted logarithmic configurations under the mixed design law
+`(1.4)`, for arbitrary finite `Block : Type u`, `Res : Type v`. -/
 theorem corollary8_log_conf : Corollary8LogConfStmt.{u, v} :=
   (designsAndBarriersPkg.{u, v}).corollary8_log_conf
 
-/-- **Theorem 5(b) (`thm:partial`(b))**: Partial Berge-acyclic list edge coloring at the exact
-threshold `(r - 1) D` with at most `ε D` blanks per vertex (`V : Type u`, `E : Type v`, `Col : Type w`). -/
+/-- **Theorem 5(b) (`thm:partial`(b))**: Partial Berge-acyclic list edge coloring at list size `(r - 1) D` with at most `ε D` blanks per vertex (`V : Type u`, `E : Type v`, `Col : Type w`). -/
 theorem theorem5b_partial_list : Theorem5bPartialListStmt.{u, v, w} :=
   lift_theorem5b_partial.{u, v, w} (coloringAppsPkg.{0, 0, 0}.theorem5b_partial_list)
 
@@ -128,6 +119,32 @@ theorem section10_prop8_tree : Section10PropTreeStmt :=
   (designsAndBarriersPkg.{0, 0}).prop8_tree
 
 /-! ## Section 3: Definitional `rfl` Spec-Gate Locks -/
+
+/-- The constructive girth clause of Corollary 1.1. The cutoff is selected by the same
+erasure theorem as in list completion, and all finite working lists give an empty conflict host. -/
+theorem corollary1_girth_empty_host (E : ℝ) (hE : 0 < E) :
+    ∃ g D₀ : ℕ, 4 ≤ g ∧ ∀ D ≥ D₀, ∀ {n N : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+      (L : G.edgeSet → Finset (Fin N)), G.maxDegree ≤ D → HasGirthAtLeast G g →
+      (∀ e, Nat.floor ((1+E)*(D:ℝ)) ≤ (L e).card) →
+      (∀ L' : G.edgeSet → Finset (Fin N), Erasure.graphColorHost G L' g none =
+        { Erasure.graphColorHost G L' g none with conflicts := ∅ }) ∧
+      ∃ c : G.edgeSet → Fin N, (∀ e, c e ∈ L e) ∧ IsAcyclicEdgeColoringCol G c :=
+  Erasure.cutoff_construction erasurePkg E hE
+
+/-- Corollary 9.1 with the structural compatibility test in equation (9.1). -/
+alias corollary9_compatible_root := DesignsAndBarriers.packing_log_conf
+
+/-- Corollary 9.1, simultaneous over polynomially many roots, lengths and families. -/
+alias corollary9_simultaneous := DesignsAndBarriers.simultaneous_packing_families
+
+/-- Proposition 7 for the actual stage-one incidence pruning operator. -/
+alias proposition7_pruning := DesignsAndBarriers.pruned_star_tail
+
+/-- Proposition 8 with a connected Cayley group, independent girth target,
+and the exact number of forward extensions at every internal prefix. -/
+alias proposition8_cayley := DesignsAndBarriers.prop8_connected_cayley
+
+
 
 /-- Raw Mathlib `rfl` Spec-Gate lock for the ordinary-palette Asymptotic Acyclic Edge Coloring
 Conjecture (`Theorem2OrdinaryAcyclicEdgeStmt`, matching `a'(G) ≤ (1 + E) D`). -/
